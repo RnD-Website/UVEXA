@@ -14,10 +14,17 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 10);
+      // The section whose top most recently passed under the navbar wins,
+      // whatever order the links are listed in.
       let cur = "";
+      let best = -Infinity;
       for (const n of site.nav) {
         const el = document.querySelector(n.href);
-        if (el && el.getBoundingClientRect().top < 160) cur = n.href;
+        const top = el?.getBoundingClientRect().top ?? Infinity;
+        if (top < 160 && top > best) {
+          best = top;
+          cur = n.href;
+        }
       }
       setActive(cur);
     };

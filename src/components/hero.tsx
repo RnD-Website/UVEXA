@@ -64,7 +64,7 @@ export function Hero() {
         <Rails />
         <div className="relative mx-auto overflow-hidden lg:mx-14">
           <div className="relative px-3 pt-10 sm:px-10 sm:pt-14 lg:px-24">
-            <Backdrop kind="hills" />
+            <Backdrop kind="peony" />
             <Reveal delay={0.2} y={40} className="relative">
               <Dashboard />
             </Reveal>
