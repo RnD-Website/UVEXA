@@ -2,7 +2,7 @@
 
 import { Mail, MapPin } from "lucide-react";
 import { footer, site } from "@/lib/site";
-import { Button, HangingTag, HatchBand, innerDark, Logo, Rails, Reveal, SectionHeading } from "./primitives";
+import { Button, HatchBand, innerDark, Logo, Rails, Reveal, SectionHeading } from "./primitives";
 
 const socials = [
   { label: "LinkedIn", d: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z" },
@@ -20,10 +20,8 @@ export function Footer() {
       <Rails dark rosettes={4} />
       <div className={innerDark}>
         {/* Closing call to action */}
-        <HangingTag dark>Free for individuals · no credit card</HangingTag>
         <SectionHeading
           dark
-          className="pt-16 sm:pt-20"
           title={
             <>
               Let The Busywork <span className="text-sage">Run Itself.</span>
@@ -85,9 +83,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Oversized serif wordmark */}
+        {/* Oversized wordmark in the logo font (Geist, medium) */}
         <div className="overflow-hidden border-t border-line-dark">
-          <p className="serif -mb-[0.2em] select-none text-center text-[23vw] leading-none text-white/[0.06] lg:text-[290px]" aria-hidden>
+          <p className="-mb-[0.18em] select-none whitespace-nowrap text-center text-[20vw] font-medium leading-none tracking-[-0.05em] text-white/[0.06] lg:text-[230px]" aria-hidden>
             Mavri AI
           </p>
         </div>
