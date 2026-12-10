@@ -187,14 +187,15 @@ function useLoop<E extends HTMLElement = HTMLDivElement>(steps: number, ms: numb
   const ref = useRef<E>(null);
   const inView = useInView(ref, { margin: "-80px" });
   const reduce = useReducedMotion();
-  const [t, setT] = useState(0);
+  const [n, setN] = useState(0);
   useEffect(() => {
     if (!inView || reduce) return;
-    const id = setInterval(() => setT((n) => (n + 1) % steps), ms);
+    const id = setInterval(() => setN((x) => x + 1), ms);
     return () => clearInterval(id);
-  }, [inView, reduce, steps, ms]);
+  }, [inView, reduce, ms]);
   // With reduced motion, show the finished state instead of looping.
-  return { ref, t: reduce ? steps - 1 : t };
+  if (reduce) return { ref, t: steps - 1, cycle: 0 };
+  return { ref, t: n % steps, cycle: Math.floor(n / steps) };
 }
 
 const tools = [Mail, MessageSquare, Layers, Zap, Hexagon, Feather, Sun, Leaf];
@@ -330,68 +331,192 @@ export function HowItWorks() {
 const solutions = [
   {
     team: "Revenue",
+    ask: ["Also enrich with Clearbit before scoring", "Skip leads under 10 seats"],
     backdrop: "poppies" as const,
     title: "Pipeline that updates itself.",
     body: "Agents qualify inbound leads, enrich accounts, log calls and nudge reps when deals stall.",
     points: ["Lead scoring with your ICP", "Auto CRM hygiene", "Deal-desk approvals"],
     flow: [
-      { icon: Zap, label: "New form submission", sub: "Trigger · Webflow", kind: "trigger" },
-      { icon: Brain, label: "Score against ICP", sub: "AI · 0.3s", kind: "ai" },
-      { icon: UserCheck, label: "Route to account owner", sub: "HubSpot", kind: "step" },
-      { icon: MessageSquare, label: "Notify in #sales", sub: "Slack", kind: "step" },
+      { icon: Zap, label: "New form submission", sub: "Trigger · Webflow", kind: "trigger", out: "Acme Inc · 48 seats" },
+      { icon: Brain, label: "Score against ICP", sub: "AI · 0.3s", kind: "ai", out: "Score 92 / 100" },
+      { icon: UserCheck, label: "Route to account owner", sub: "HubSpot", kind: "step", out: "Assigned to Dana Lee" },
+      { icon: MessageSquare, label: "Notify in #sales", sub: "Slack", kind: "step", out: "Posted · 2 reactions" },
     ],
     metric: ["Leads handled", "2,418", "+31%"],
   },
   {
     team: "Support",
+    ask: ["Escalate anything mentioning refunds", "Reply in the customer’s language"],
     backdrop: "blossom" as const,
     title: "Tickets answered before they queue.",
     body: "Mavri drafts grounded replies from your help center and past tickets, then escalates the tricky ones.",
     points: ["Grounded answers with sources", "Sentiment-based escalation", "Auto-tagging & routing"],
     flow: [
-      { icon: Mail, label: "Ticket received", sub: "Trigger · Zendesk", kind: "trigger" },
-      { icon: Brain, label: "Draft reply from KB", sub: "AI · 1.1s", kind: "ai" },
-      { icon: Shield, label: "Confidence ≥ 92%?", sub: "Guardrail", kind: "approve" },
-      { icon: Check, label: "Send & close", sub: "Zendesk", kind: "step" },
+      { icon: Mail, label: "Ticket received", sub: "Trigger · Zendesk", kind: "trigger", out: "#48213 · billing" },
+      { icon: Brain, label: "Draft reply from KB", sub: "AI · 1.1s", kind: "ai", out: "Draft · 3 sources" },
+      { icon: Shield, label: "Confidence ≥ 92%?", sub: "Guardrail", kind: "approve", out: "96% · passed" },
+      { icon: Check, label: "Send & close", sub: "Zendesk", kind: "step", out: "Closed in 48s" },
     ],
     metric: ["First reply time", "48s", "−86%"],
   },
   {
     team: "Finance",
+    ask: ["Flag payouts over $10k for review", "Email the report to the CFO"],
     backdrop: "bouquet" as const,
     title: "Close the books in hours, not weeks.",
     body: "Reconcile payouts, chase invoices and prepare reports with a full audit trail on every action.",
     points: ["Bank & ledger reconciliation", "Invoice chasing", "Approval limits per amount"],
     flow: [
-      { icon: Zap, label: "Month end", sub: "Trigger · Schedule", kind: "trigger" },
-      { icon: Layers, label: "Match Stripe → ledger", sub: "AI · 1,204 rows", kind: "ai" },
-      { icon: UserCheck, label: "Approve exceptions", sub: "Human · @maya", kind: "approve" },
-      { icon: BarChart3, label: "Publish close report", sub: "Notion", kind: "step" },
+      { icon: Zap, label: "Month end", sub: "Trigger · Schedule", kind: "trigger", out: "Oct 31 · 23:59" },
+      { icon: Layers, label: "Match Stripe → ledger", sub: "AI · 1,204 rows", kind: "ai", out: "1,204 / 1,204 matched" },
+      { icon: UserCheck, label: "Approve exceptions", sub: "Human · @maya", kind: "approve", out: "3 approved by Maya" },
+      { icon: BarChart3, label: "Publish close report", sub: "Notion", kind: "step", out: "Report published" },
     ],
     metric: ["Close time", "6h", "−4 days"],
   },
   {
     team: "People",
+    ask: ["Add a 30-day check-in with their manager", "Order a laptop from IT"],
     backdrop: "bluewing" as const,
     title: "Onboarding that never forgets a step.",
     body: "Provision accounts, send welcome packs and schedule check-ins for every new hire automatically.",
     points: ["One-click provisioning", "Personalized welcome flows", "Offboarding checklists"],
     flow: [
-      { icon: UserCheck, label: "Offer signed", sub: "Trigger · Ashby", kind: "trigger" },
-      { icon: Plug, label: "Create accounts", sub: "Google · Slack · Linear", kind: "step" },
-      { icon: Brain, label: "Write welcome plan", sub: "AI · personalized", kind: "ai" },
-      { icon: Mail, label: "Send day-one email", sub: "Gmail", kind: "step" },
+      { icon: UserCheck, label: "Offer signed", sub: "Trigger · Ashby", kind: "trigger", out: "Jordan Kim · Design" },
+      { icon: Plug, label: "Create accounts", sub: "Google · Slack · Linear", kind: "step", out: "4 accounts ready" },
+      { icon: Brain, label: "Write welcome plan", sub: "AI · personalized", kind: "ai", out: "30-60-90 plan drafted" },
+      { icon: Mail, label: "Send day-one email", sub: "Gmail", kind: "step", out: "Sent · 9:00 am" },
     ],
     metric: ["Setup time per hire", "4 min", "−3h"],
   },
 ];
 
-const nodeTone: Record<string, string> = {
-  trigger: "border-[#e2d6b4] bg-[#faf6ea]",
-  ai: "border-sage bg-sage-soft",
-  approve: "border-[#e2d6b4] bg-white",
-  step: "border-line bg-white",
+const kindTone: Record<string, string> = {
+  trigger: "bg-[#faf6ea] text-[#8a6a2c]",
+  ai: "bg-sage-soft text-sage-deep",
+  approve: "bg-[#faf6ea] text-[#8a6a2c]",
+  step: "bg-paper text-muted",
 };
+
+type Solution = (typeof solutions)[number];
+
+/* A live run of the team's workflow: each node spins, checks off and shows its
+   output, the rail fills as the run moves down, then the next run starts. */
+function FlowCard({ s }: { s: Solution }) {
+  const n = s.flow.length;
+  const { ref, t, cycle } = useLoop(n * 2 + 7, 650);
+  const state = (i: number) => (t >= i * 2 + 2 ? "done" : t === i * 2 + 1 ? "run" : "wait");
+  const done = s.flow.filter((_, i) => state(i) === "done").length;
+  const ask = s.ask[cycle % s.ask.length];
+  const typed = ask.slice(0, Math.max(0, (t - n * 2) * 9));
+
+  return (
+    <div ref={ref} className="relative mx-auto max-w-[440px] rounded-xl border border-black/10 bg-white p-4">
+      {/* header: file, run number, live status, progress */}
+      <div className="flex items-center justify-between text-[12px]">
+        <span className="flex items-center gap-2 font-medium">
+          <Workflow className="size-3.5" /> {s.team.toLowerCase()}-autopilot.flow
+        </span>
+        <span className="flex items-center gap-3">
+          <span className="font-mono text-[10.5px] tabular-nums text-muted">run #{(1284 + cycle).toLocaleString("en-US")}</span>
+          <span className="flex items-center gap-1.5 text-sage-deep">
+            <span className="size-1.5 animate-pulse rounded-full bg-sage" /> Live
+          </span>
+        </span>
+      </div>
+      <div className="mt-3 h-[3px] overflow-hidden rounded-full bg-paper">
+        <motion.div className="h-full rounded-full bg-sage" animate={{ width: `${(done / n) * 100}%` }} transition={{ duration: 0.5, ease: "easeOut" }} />
+      </div>
+
+      {/* nodes on a rail, over the dot pattern */}
+      <ol className="dots mt-3 rounded-md px-3 py-4">
+        {s.flow.map((node, i) => {
+          const st = state(i);
+          return (
+            <li key={node.label} className="relative flex gap-3 pb-3 last:pb-0">
+              {/* rail segment to the next node, filling sage once this node is done */}
+              {i < n - 1 && (
+                <span className="absolute bottom-0 left-[11px] top-9 w-px bg-line" aria-hidden>
+                  <motion.span
+                    className="absolute inset-x-0 top-0 block bg-sage"
+                    animate={{ height: st === "done" ? "100%" : "0%" }}
+                    transition={{ duration: 0.45 }}
+                  />
+                </span>
+              )}
+              {/* status bubble */}
+              <span
+                className={`relative z-10 mt-3 flex size-[23px] shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
+                  st === "done" ? "border-sage bg-sage text-white" : st === "run" ? "border-sage bg-white" : "border-line bg-white"
+                }`}
+              >
+                {st === "done" ? (
+                  <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }}>
+                    <Check className="size-3" strokeWidth={2.5} />
+                  </motion.span>
+                ) : st === "run" ? (
+                  <span className="size-3 animate-spin rounded-full border-[1.5px] border-sage border-t-transparent" />
+                ) : (
+                  <span className="font-mono text-[9px] text-muted">{i + 1}</span>
+                )}
+              </span>
+              {/* node card */}
+              <motion.div
+                animate={{ scale: st === "run" ? 1.02 : 1 }}
+                transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                className={`flex min-w-0 flex-1 items-center gap-3 rounded-lg border bg-white px-3 py-2.5 transition-[border-color,box-shadow] duration-300 ${
+                  st === "run" ? "border-sage shadow-[0_8px_24px_-12px_rgba(95,111,85,0.55)]" : "border-line"
+                }`}
+              >
+                <span
+                  className={`flex size-8 shrink-0 items-center justify-center rounded-md transition-colors duration-300 ${
+                    st === "wait" ? "bg-paper text-muted" : "bg-ink text-white"
+                  }`}
+                >
+                  <node.icon className="size-3.5" strokeWidth={1.7} />
+                </span>
+                <div className="min-w-0 flex-1 text-[12px] leading-tight">
+                  <p className={`truncate font-medium transition-colors ${st === "wait" ? "text-muted" : ""}`}>{node.label}</p>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.p
+                      key={st}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.2 }}
+                      className={`mt-0.5 truncate text-[10.5px] ${st === "done" ? "text-sage-deep" : "text-muted"}`}
+                    >
+                      {st === "done" ? node.out : st === "run" ? "Running…" : node.sub}
+                    </motion.p>
+                  </AnimatePresence>
+                </div>
+                <span className={`hidden shrink-0 rounded px-1.5 py-0.5 font-mono text-[9.5px] min-[420px]:inline ${kindTone[node.kind]}`}>{node.kind}</span>
+              </motion.div>
+            </li>
+          );
+        })}
+      </ol>
+
+      {/* prompt bar types a follow-up request after each run */}
+      <div className="mt-3 flex items-center gap-2 rounded-md border border-line bg-paper px-3 py-2 text-[11.5px]">
+        <Sparkles className="size-3.5 shrink-0 text-sage-deep" />
+        <span className={`truncate ${typed ? "text-ink" : "text-muted"}`}>
+          {typed || "Ask Mavri to change this workflow…"}
+          {typed && typed.length < ask.length && (
+            <span className="ml-px inline-block h-3 w-[5px] translate-y-0.5 bg-ink [animation:blink_1s_steps(1)_infinite]" />
+          )}
+        </span>
+        <span
+          className={`ml-auto flex size-5 shrink-0 items-center justify-center rounded transition-colors ${
+            typed.length === ask.length ? "bg-ink text-white" : "bg-white text-muted"
+          }`}
+        >
+          <ArrowRight className="size-3" />
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export function Showcase() {
   const [i, setI] = useState(0);
@@ -423,41 +548,13 @@ export function Showcase() {
                   </div>
                   <span className="mb-1 rounded bg-sage-soft px-2 py-0.5 text-[12px] text-sage-deep">{s.metric[2]}</span>
                 </div>
+                <Button href="#pricing" className="mt-8">Automate {s.team.toLowerCase()} workflows</Button>
               </motion.div>
             </AnimatePresence>
           </div>
           <div className="relative min-h-[460px] overflow-hidden p-6 sm:p-12">
             <Backdrop kind={s.backdrop} />
-            <div className="relative mx-auto max-w-[420px] rounded-xl border border-black/10 bg-white p-4">
-              <div className="flex items-center justify-between border-b border-line pb-3 text-[12px]">
-                <span className="flex items-center gap-2 font-medium"><Workflow className="size-3.5" /> {s.team.toLowerCase()}-autopilot.flow</span>
-                <span className="flex items-center gap-1.5 text-sage-deep"><span className="size-1.5 animate-pulse rounded-full bg-sage" /> Live</span>
-              </div>
-              <AnimatePresence mode="wait">
-                <motion.ol key={s.team} className="dots mt-3 rounded-md p-3" initial="h" animate="v" exit="h" variants={{ v: { transition: { staggerChildren: 0.1 } } }}>
-                  {s.flow.map((n, j) => (
-                    <motion.li key={n.label} variants={{ h: { opacity: 0, y: 10 }, v: { opacity: 1, y: 0 } }}>
-                      <div className={`flex items-center gap-3 rounded-md border px-3 py-2.5 ${nodeTone[n.kind]}`}>
-                        <span className="flex size-7 items-center justify-center rounded border border-black/5 bg-white"><n.icon className="size-3.5" strokeWidth={1.7} /></span>
-                        <div className="text-[12px] leading-tight">
-                          <p className="font-medium">{n.label}</p>
-                          <p className="text-[10.5px] text-muted">{n.sub}</p>
-                        </div>
-                        <span className="ml-auto font-mono text-[10px] text-muted">{n.kind}</span>
-                      </div>
-                      {j < s.flow.length - 1 && (
-                        <svg className="mx-auto block h-6 w-2" viewBox="0 0 2 24" aria-hidden>
-                          <line x1="1" y1="0" x2="1" y2="24" stroke="#a5b59a" strokeWidth="1.5" strokeDasharray="3 3" style={{ animation: "dash 1s linear infinite" }} />
-                        </svg>
-                      )}
-                    </motion.li>
-                  ))}
-                </motion.ol>
-              </AnimatePresence>
-              <div className="mt-3 flex items-center gap-2 rounded-md border border-line bg-paper px-3 py-2 text-[11.5px] text-muted">
-                <Sparkles className="size-3.5 text-sage-deep" /> Ask Mavri to change this workflow…
-              </div>
-            </div>
+            <FlowCard key={s.team} s={s} />
           </div>
         </div>
       </div>
