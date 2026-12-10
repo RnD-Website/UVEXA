@@ -104,31 +104,13 @@ export function CountUp({ value, decimals = 0, suffix = "" }: { value: number; d
 
 /* ---------- Frame ornaments ---------- */
 
-/* Line-art rosette, the circular ornament that sits on the side rails. */
-export function Rosette({ className = "size-14", spin = false }: { className?: string; spin?: boolean }) {
-  const spokes = Array.from({ length: 16 }, (_, i) => (i * 360) / 16);
-  return (
-    <svg viewBox="0 0 100 100" className={`${className} ${spin ? "[animation:spin-slow_60s_linear_infinite]" : ""}`} fill="none" stroke="currentColor" strokeWidth="1" aria-hidden>
-      <circle cx="50" cy="50" r="48" />
-      <circle cx="50" cy="50" r="34" strokeDasharray="2 3" />
-      <circle cx="50" cy="50" r="14" />
-      {spokes.map((a) => (
-        <line key={a} x1="50" y1="36" x2="50" y2="4" transform={`rotate(${a} 50 50)`} />
-      ))}
-      {spokes.filter((_, i) => i % 2 === 0).map((a) => (
-        <circle key={`d${a}`} cx="50" cy="20" r="3" transform={`rotate(${a} 50 50)`} />
-      ))}
-    </svg>
-  );
-}
-
 /* Hatched columns down both sides of a section, with rosettes stacked on them. */
 export function Rails({ dark = false, rosettes = 0 }: { dark?: boolean; rosettes?: number }) {
   const col = (side: "left-0" | "right-0") => (
     <div className={`pointer-events-none absolute inset-y-0 ${side} hidden w-14 flex-col items-center justify-around border-line lg:flex ${dark ? "hatch-dark" : "hatch"}`} aria-hidden>
       {Array.from({ length: rosettes }, (_, i) => (
-        <span key={i} className={`rounded-full ${dark ? "bg-ink text-line-dark" : "bg-white text-[#d9d9d2]"}`}>
-          <Rosette className="size-11" />
+        <span key={i} className={`${dark ? "bg-ink text-line-dark" : "bg-white text-[#d9d9d2]"}`}>
+          <MarkEmblem className="size-11" />
         </span>
       ))}
     </div>
