@@ -94,21 +94,6 @@ export function CountUp({ value, decimals = 0, suffix = "" }: { value: number; d
 
 /* ---------- Frame ornaments ---------- */
 
-/* Small boxed label that hangs from the top rule of a section: "02 / AI-native". */
-export function SectionTag({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return (
-    <div className="flex justify-center">
-      <span
-        className={`border-x border-b px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] sm:px-8 ${
-          dark ? "border-line-dark text-white/45" : "border-line text-muted"
-        }`}
-      >
-        {children}
-      </span>
-    </div>
-  );
-}
-
 /* Line-art rosette, the circular ornament that sits on the side rails. */
 export function Rosette({ className = "size-14", spin = false }: { className?: string; spin?: boolean }) {
   const spokes = Array.from({ length: 16 }, (_, i) => (i * 360) / 16);

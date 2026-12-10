@@ -25,7 +25,7 @@ import {
 import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { faqs, features, logos, plans, stats, steps } from "@/lib/site";
-import { Botanical, Button, CountUp, HatchBand, Rails, Reveal, Rosette, SectionTag } from "./primitives";
+import { Botanical, Button, CountUp, HatchBand, Rails, Reveal, Rosette } from "./primitives";
 
 const inner = "relative lg:mx-14 lg:border-x border-line";
 
@@ -152,8 +152,7 @@ export function Features() {
     <section id="features" className="relative border-t border-line">
       <Rails />
       <div className={inner}>
-        <SectionTag>05 / Features</SectionTag>
-        <div className="px-5 pb-16 pt-16 sm:px-12 sm:pt-20">
+        <div className="px-5 pb-16 pt-20 sm:px-12 sm:pt-24">
           <ScrollStatement />
           <Reveal className="relative mx-auto mt-14 max-w-[620px] overflow-hidden px-4 py-14 sm:px-10 sm:py-20" y={40}>
             <Botanical seed={21} flowers={9} />
@@ -222,8 +221,7 @@ export function HowItWorks() {
     <section id="how" className="relative border-t border-line">
       <Rails rosettes={3} />
       <div className={inner}>
-        <SectionTag>06 / How it works</SectionTag>
-        <Reveal className="px-5 pt-16 text-center sm:pt-20">
+        <Reveal className="px-5 pt-20 text-center sm:pt-24">
           <h2 className="serif text-[40px] sm:text-[56px]">From Idea To Autopilot.</h2>
           <p className="mx-auto mt-4 max-w-md text-[15px] text-muted">Three steps. No scripts, no brittle triggers, no week-long setup.</p>
         </Reveal>
@@ -322,8 +320,7 @@ export function Showcase() {
     <section id="solutions" className="relative border-t border-line">
       <Rails />
       <div className={inner}>
-        <SectionTag>07 / Solutions</SectionTag>
-        <Reveal className="px-5 pt-16 text-center sm:pt-20">
+        <Reveal className="px-5 pt-20 text-center sm:pt-24">
           <h2 className="serif text-[40px] sm:text-[56px]">One Platform. Every Team.</h2>
           <p className="mx-auto mt-4 max-w-lg text-[15px] text-muted">Pick a team to see the kind of workflow Mavri runs for them on day one.</p>
         </Reveal>
@@ -407,8 +404,7 @@ export function Pricing() {
     <section id="pricing" className="relative border-t border-line">
       <Rails />
       <div className={inner}>
-        <SectionTag>08 / Pricing</SectionTag>
-        <Reveal className="px-5 pt-16 text-center sm:pt-20">
+        <Reveal className="px-5 pt-20 text-center sm:pt-24">
           <h2 className="serif text-[40px] sm:text-[56px]">Simple, Honest Pricing.</h2>
           <p className="mx-auto mt-4 max-w-md text-[15px] text-muted">Start free. Upgrade when your team does.</p>
         </Reveal>
@@ -510,12 +506,11 @@ export function Faq() {
     <section id="faq" className="relative bg-ink text-white">
       <Rails dark />
       <div className="relative border-line-dark lg:mx-14 lg:border-x">
-        <SectionTag dark>09 / Questions</SectionTag>
         <div className="pointer-events-none absolute bottom-16 left-10 hidden text-line-dark lg:block" aria-hidden>
           <Rosette className="size-44" spin />
         </div>
         <div className="dots-dark pointer-events-none absolute right-10 top-24 hidden size-40 rounded-full lg:block [mask-image:radial-gradient(circle,black_40%,transparent_70%)]" aria-hidden />
-        <Reveal className="px-5 pt-16 text-center sm:pt-20">
+        <Reveal className="px-5 pt-20 text-center sm:pt-24">
           <h2 className="serif text-[40px] sm:text-[56px]">Frequently Asked.</h2>
         </Reveal>
         <div className="relative mx-auto mt-12 max-w-[720px] px-5 pb-24">
@@ -557,7 +552,6 @@ export function Cta() {
       <div className="relative">
         <Rails rosettes={4} />
         <div className={inner}>
-          <SectionTag>10 / Get started</SectionTag>
           <div className="relative overflow-hidden px-5 pb-24 pt-20 text-center">
             <div className="dots pointer-events-none absolute inset-0 opacity-80 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_50%,transparent_30%,black_85%)]" aria-hidden />
             <Reveal className="relative">

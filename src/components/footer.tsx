@@ -1,5 +1,5 @@
 import { footer, site } from "@/lib/site";
-import { Logo, Rails, Rosette, SectionTag } from "./primitives";
+import { Logo, Rails, Rosette } from "./primitives";
 
 function Social({ label, d }: { label: string; d: string }) {
   return (
@@ -21,7 +21,6 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-ink text-white">
       <Rails dark />
       <div className="relative border-line-dark lg:mx-14 lg:border-x">
-        <SectionTag dark>11 / Footer</SectionTag>
         <div className="pointer-events-none absolute left-8 top-20 hidden text-line-dark lg:block" aria-hidden>
           <Rosette className="size-36" />
         </div>
