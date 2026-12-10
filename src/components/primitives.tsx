@@ -128,7 +128,170 @@ export function HatchBand({ dark = false }: { dark?: boolean }) {
   return <div className={`h-6 border-y ${dark ? "hatch-dark border-line-dark" : "hatch border-line"}`} aria-hidden />;
 }
 
-/* ---------- Botanical illustration ---------- */
+/* ---------- Backdrops: one distinct drawn background per spot ---------- */
+
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+/* Layered sage hills under a soft sun: calm, wide landscape for the dashboard. */
+function Hills() {
+  const W = 1200;
+  const H = 700;
+  const layers = [
+    { y: 300, a: 40, f: 0.004, p: 0.3, c: "#e3e9dc" },
+    { y: 380, a: 46, f: 0.0055, p: 1.7, c: "#cdd8c4" },
+    { y: 450, a: 38, f: 0.0048, p: 3.1, c: "#b4c3a9" },
+    { y: 520, a: 34, f: 0.006, p: 4.4, c: "#94a787" },
+    { y: 600, a: 26, f: 0.0052, p: 5.6, c: "#6f8263" },
+  ];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
+      <defs>
+        <linearGradient id="hills-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f7f8f4" />
+          <stop offset="1" stopColor="#e9eee4" />
+        </linearGradient>
+      </defs>
+      <rect width={W} height={H} fill="url(#hills-sky)" />
+      <circle cx="930" cy="230" r="120" fill="#ffffff" opacity="0.8" />
+      <circle cx="930" cy="230" r="170" fill="none" stroke="#dfe6d8" strokeDasharray="2 6" />
+      {layers.map((l, i) => {
+        let d = `M0 ${H} L0 ${l.y}`;
+        for (let x = 0; x <= W; x += 20) d += ` L${x} ${r1(l.y + Math.sin(x * l.f + l.p) * l.a + Math.sin(x * l.f * 2.3 + l.p) * l.a * 0.35)}`;
+        d += ` L${W} ${H}Z`;
+        return <path key={i} d={d} fill={l.c} />;
+      })}
+    </svg>
+  );
+}
+
+/* Flowing parallel lines, like wind over a field: soft motion behind the prompt card. */
+function Waves() {
+  const W = 1000;
+  const H = 700;
+  const lines = Array.from({ length: 34 }, (_, i) => {
+    const base = 40 + i * 19;
+    let d = `M0 ${base}`;
+    for (let x = 0; x <= W; x += 25) d += ` L${x} ${r1(base + Math.sin(x * 0.006 + i * 0.22) * 38 + Math.sin(x * 0.015 + i * 0.5) * 9)}`;
+    return d;
+  });
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full bg-[#f3f5f0]">
+      <g style={{ animation: "drift-x 18s ease-in-out infinite alternate" }}>
+        {lines.map((d, i) => (
+          <path key={i} d={d} fill="none" stroke={i % 6 === 0 ? "#6f8263" : "#a5b59a"} strokeWidth={i % 6 === 0 ? 1.4 : 0.9} opacity={0.35 + (i % 5) * 0.12} />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/* Topographic contour rings. */
+function Contour() {
+  const W = 900;
+  const H = 700;
+  const peaks = [
+    { x: 220, y: 520, n: 11, seed: 1 },
+    { x: 740, y: 170, n: 9, seed: 4 },
+  ];
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full bg-[#f4f6f1]">
+      {peaks.flatMap((p) =>
+        Array.from({ length: p.n }, (_, k) => {
+          const r = 30 + k * 34;
+          let d = "";
+          for (let t = 0; t <= 64; t++) {
+            const a = (t / 64) * Math.PI * 2;
+            const rr = r + Math.sin(a * 3 + p.seed + k * 0.3) * (6 + k * 2.2) + Math.sin(a * 5 + p.seed * 2) * (3 + k);
+            d += `${t ? "L" : "M"}${r1(p.x + Math.cos(a) * rr)} ${r1(p.y + Math.sin(a) * rr * 0.82)}`;
+          }
+          return <path key={`${p.seed}-${k}`} d={d + "Z"} fill={k === 0 ? "#dfe6d8" : "none"} stroke={k % 4 === 0 ? "#6f8263" : "#a5b59a"} strokeWidth={k % 4 === 0 ? 1.2 : 0.8} opacity="0.7" />;
+        }),
+      )}
+    </svg>
+  );
+}
+
+/* A constellation of connected nodes. */
+function Network() {
+  const rand = rng(9);
+  const pts = Array.from({ length: 34 }, () => ({ x: r1(rand() * 900), y: r1(rand() * 700) }));
+  const links: [number, number][] = [];
+  pts.forEach((a, i) =>
+    pts.forEach((b, j) => {
+      if (j > i && Math.hypot(a.x - b.x, a.y - b.y) < 170) links.push([i, j]);
+    }),
+  );
+  return (
+    <svg viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full bg-[#f5f5f2]">
+      {links.map(([i, j]) => (
+        <line key={`${i}-${j}`} x1={pts[i].x} y1={pts[i].y} x2={pts[j].x} y2={pts[j].y} stroke="#a5b59a" strokeWidth="0.8" opacity="0.6" />
+      ))}
+      {pts.map((p, i) => (
+        <g key={i}>
+          {i % 7 === 0 && <circle cx={p.x} cy={p.y} r="14" fill="#a5b59a" opacity="0.25" style={{ animation: `pulse-soft 3s ease-in-out ${-i * 0.4}s infinite`, transformBox: "fill-box", transformOrigin: "center" }} />}
+          <circle cx={p.x} cy={p.y} r={i % 7 === 0 ? 4.5 : 2.5} fill={i % 7 === 0 ? "#5f6f55" : "#a5b59a"} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/* Rising columns on a fine grid, like a quiet bar-chart skyline. */
+function Skyline() {
+  const rand = rng(17);
+  const cols = Array.from({ length: 24 }, (_, i) => ({ x: i * 38 + 6, h: r1(80 + rand() * 260 + i * 6) }));
+  return (
+    <svg viewBox="0 0 912 700" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full bg-[#f4f6f1]">
+      <defs>
+        <pattern id="sky-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+          <path d="M38 0H0V38" fill="none" stroke="#dfe6d8" strokeWidth="1" />
+        </pattern>
+      </defs>
+      <rect width="912" height="700" fill="url(#sky-grid)" />
+      {cols.map((c, i) => (
+        <g key={i}>
+          <rect x={c.x} y={700 - c.h} width="26" height={c.h} fill={i % 5 === 3 ? "#94a787" : "#cdd8c4"} />
+          <rect x={c.x} y={700 - c.h} width="26" height="3" fill="#6f8263" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/* Concentric orbits with slowly circling dots. */
+function Orbit() {
+  const rings = [90, 160, 230, 300, 370];
+  return (
+    <svg viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
+      <defs>
+        <radialGradient id="orbit-bg" cx="0.5" cy="0.5" r="0.6">
+          <stop offset="0" stopColor="#e3e9dc" />
+          <stop offset="1" stopColor="#f5f5f2" />
+        </radialGradient>
+      </defs>
+      <rect width="900" height="700" fill="url(#orbit-bg)" />
+      {rings.map((r, i) => (
+        <g key={r} style={{ animation: `spin-slow ${40 + i * 18}s linear infinite ${i % 2 ? "reverse" : ""}`, transformOrigin: "450px 350px" }}>
+          <circle cx="450" cy="350" r={r} fill="none" stroke="#a5b59a" strokeWidth="0.9" strokeDasharray={i % 2 ? "2 6" : undefined} opacity="0.8" />
+          <circle cx={450 + r} cy="350" r={i % 2 ? 4 : 6} fill={i % 2 ? "#a5b59a" : "#5f6f55"} />
+          <circle cx={450 - r * 0.6} cy={350 - r * 0.8} r="3" fill="#94a787" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+const backdrops = { hills: Hills, waves: Waves, contour: Contour, network: Network, skyline: Skyline, orbit: Orbit };
+export type BackdropKind = keyof typeof backdrops;
+
+export function Backdrop({ kind, className = "" }: { kind: BackdropKind; className?: string }) {
+  const Art = backdrops[kind];
+  return (
+    <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden>
+      <Art />
+    </div>
+  );
+}
 
 function rng(seed: number) {
   return () => {
@@ -138,91 +301,4 @@ function rng(seed: number) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-const r2 = (n: number) => Math.round(n * 10) / 10;
-
-function Daisy({ x, y, s, petals = 12 }: { x: number; y: number; s: number; petals?: number }) {
-  return (
-    <g transform={`translate(${r2(x)} ${r2(y)})`}>
-      {Array.from({ length: petals }, (_, i) => (
-        <ellipse key={i} cx="0" cy={r2(-s * 0.55)} rx={r2(s * 0.16)} ry={r2(s * 0.5)} fill="#ffffff" stroke="#c9d1c1" strokeWidth="0.6" transform={`rotate(${(i * 360) / petals})`} />
-      ))}
-      <circle r={r2(s * 0.22)} fill="#c9b77a" />
-      <circle r={r2(s * 0.12)} fill="#a8945a" />
-    </g>
-  );
-}
-
-function Butterfly({ x, y, s, delay }: { x: number; y: number; s: number; delay: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <g style={{ animation: `flutter ${6 + delay}s ease-in-out ${-delay}s infinite`, transformBox: "fill-box", transformOrigin: "center" }}>
-        <path d="M0 0 C-14 -18 -26 -10 -20 2 C-26 12 -12 18 0 4Z" fill="#8fa082" opacity="0.9" />
-        <path d="M0 0 C14 -18 26 -10 20 2 C26 12 12 18 0 4Z" fill="#a5b59a" opacity="0.95" />
-        <path d="M-15 -6 C-10 -8 -6 -4 -4 0" stroke="#5f6f55" strokeWidth="0.8" fill="none" />
-        <path d="M15 -6 C10 -8 6 -4 4 0" stroke="#5f6f55" strokeWidth="0.8" fill="none" />
-        <rect x="-1" y="-6" width="2" height="12" rx="1" fill="#2f362a" />
-      </g>
-    </g>
-  );
-}
-
-export function Botanical({ seed = 3, className = "", butterflies = true, flowers = 7 }: { seed?: number; className?: string; butterflies?: boolean; flowers?: number }) {
-  const W = 1200;
-  const H = 700;
-  const rand = rng(seed);
-  const stems: ReactNode[] = [];
-  const blooms: ReactNode[] = [];
-
-  // Grass and leafy stems, denser at the two sides like the reference
-  for (let i = 0; i < 46; i++) {
-    const side = rand() < 0.5 ? rand() * 0.32 : 0.68 + rand() * 0.32;
-    const x0 = side * W;
-    const h = 180 + rand() * 420;
-    const lean = (rand() - 0.5) * 160;
-    const cx = x0 + lean * 0.3;
-    const x1 = x0 + lean;
-    const y1 = H - h;
-    const tone = ["#7f9172", "#94a587", "#a5b59a", "#6f8263", "#b8c4ae"][Math.floor(rand() * 5)];
-    stems.push(<path key={`s${i}`} d={`M${r2(x0)} ${H} Q${r2(cx)} ${r2(H - h * 0.5)} ${r2(x1)} ${r2(y1)}`} stroke={tone} strokeWidth={r2(1 + rand() * 1.5)} fill="none" />);
-    const leaves = 3 + Math.floor(rand() * 6);
-    for (let j = 1; j <= leaves; j++) {
-      const t = j / (leaves + 1);
-      const px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
-      const py = (1 - t) * (1 - t) * H + 2 * (1 - t) * t * (H - h * 0.5) + t * t * y1;
-      const s = 14 + rand() * 22 * (1 - t * 0.5);
-      const ang = (j % 2 ? -1 : 1) * (35 + rand() * 30) + lean * 0.08;
-      stems.push(
-        <path
-          key={`l${i}-${j}`}
-          d={`M0 0 C${r2(s * 0.45)} ${r2(-s * 0.3)} ${r2(s * 0.45)} ${r2(-s * 0.9)} 0 ${r2(-s * 1.3)} C${r2(-s * 0.45)} ${r2(-s * 0.9)} ${r2(-s * 0.45)} ${r2(-s * 0.3)} 0 0Z`}
-          fill={tone}
-          opacity={r2(0.55 + rand() * 0.4)}
-          transform={`translate(${r2(px)} ${r2(py)}) rotate(${r2(ang)})`}
-        />,
-      );
-    }
-    if (blooms.length < flowers && rand() < 0.35) blooms.push(<Daisy key={`f${i}`} x={x1} y={y1} s={16 + rand() * 14} />);
-  }
-
-  return (
-    <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden>
-      {/* watercolour wash */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_60%_at_8%_70%,#cfdac6_0%,transparent_70%),radial-gradient(ellipse_40%_55%_at_92%_40%,#d8e1d0_0%,transparent_70%),radial-gradient(ellipse_60%_45%_at_50%_105%,#e3e9dc_0%,transparent_70%)]" />
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
-        <g style={{ animation: "sway 9s ease-in-out infinite", transformOrigin: "50% 100%" }}>{stems}</g>
-        {blooms}
-        {butterflies && (
-          <>
-            <Butterfly x={170} y={150} s={1.2} delay={0} />
-            <Butterfly x={1040} y={210} s={1} delay={2} />
-            <Butterfly x={930} y={520} s={1.4} delay={1} />
-            <Butterfly x={260} y={560} s={0.9} delay={3} />
-          </>
-        )}
-      </svg>
-      <div className="scanlines absolute inset-0 opacity-60" />
-    </div>
-  );
 }

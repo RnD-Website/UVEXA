@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { site } from "@/lib/site";
-import { Botanical, Button, Rails, Reveal } from "./primitives";
+import { Backdrop, Button, Rails, Reveal } from "./primitives";
 import { Dashboard } from "./dashboard";
 
 const line1 = ["Automate", "The", "Work"];
@@ -64,7 +64,7 @@ export function Hero() {
         <Rails />
         <div className="relative mx-auto overflow-hidden lg:mx-14">
           <div className="relative px-3 pt-10 sm:px-10 sm:pt-14 lg:px-24">
-            <Botanical seed={7} />
+            <Backdrop kind="hills" />
             <Reveal delay={0.2} y={40} className="relative">
               <Dashboard />
             </Reveal>

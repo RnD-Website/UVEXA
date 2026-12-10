@@ -25,7 +25,7 @@ import {
 import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { faqs, features, logos, plans, stats, steps } from "@/lib/site";
-import { Botanical, Button, CountUp, HatchBand, MarkEmblem, Rails, Reveal } from "./primitives";
+import { Backdrop, Button, CountUp, HatchBand, MarkEmblem, Rails, Reveal } from "./primitives";
 
 const inner = "relative lg:mx-14 lg:border-x border-line";
 
@@ -155,7 +155,7 @@ export function Features() {
         <div className="px-5 pb-16 pt-20 sm:px-12 sm:pt-24">
           <ScrollStatement />
           <Reveal className="relative mx-auto mt-14 max-w-[620px] overflow-hidden px-4 py-14 sm:px-10 sm:py-20" y={40}>
-            <Botanical seed={21} flowers={9} />
+            <Backdrop kind="waves" />
             <PromptCard />
           </Reveal>
         </div>
@@ -254,6 +254,7 @@ export function HowItWorks() {
 const solutions = [
   {
     team: "Revenue",
+    backdrop: "contour" as const,
     title: "Pipeline that updates itself.",
     body: "Agents qualify inbound leads, enrich accounts, log calls and nudge reps when deals stall.",
     points: ["Lead scoring with your ICP", "Auto CRM hygiene", "Deal-desk approvals"],
@@ -267,6 +268,7 @@ const solutions = [
   },
   {
     team: "Support",
+    backdrop: "network" as const,
     title: "Tickets answered before they queue.",
     body: "Mavri drafts grounded replies from your help center and past tickets, then escalates the tricky ones.",
     points: ["Grounded answers with sources", "Sentiment-based escalation", "Auto-tagging & routing"],
@@ -280,6 +282,7 @@ const solutions = [
   },
   {
     team: "Finance",
+    backdrop: "skyline" as const,
     title: "Close the books in hours, not weeks.",
     body: "Reconcile payouts, chase invoices and prepare reports with a full audit trail on every action.",
     points: ["Bank & ledger reconciliation", "Invoice chasing", "Approval limits per amount"],
@@ -293,6 +296,7 @@ const solutions = [
   },
   {
     team: "People",
+    backdrop: "orbit" as const,
     title: "Onboarding that never forgets a step.",
     body: "Provision accounts, send welcome packs and schedule check-ins for every new hire automatically.",
     points: ["One-click provisioning", "Personalized welcome flows", "Offboarding checklists"],
@@ -357,7 +361,7 @@ export function Showcase() {
             </AnimatePresence>
           </div>
           <div className="relative min-h-[460px] overflow-hidden p-6 sm:p-12">
-            <Botanical seed={40 + i} butterflies={i % 2 === 0} />
+            <Backdrop kind={s.backdrop} />
             <div className="relative mx-auto max-w-[420px] rounded-xl border border-black/10 bg-white/95 p-4 shadow-[0_30px_60px_-25px_rgba(40,52,34,0.5)] backdrop-blur">
               <div className="flex items-center justify-between border-b border-line pb-3 text-[12px]">
                 <span className="flex items-center gap-2 font-medium"><Workflow className="size-3.5" /> {s.team.toLowerCase()}-autopilot.flow</span>

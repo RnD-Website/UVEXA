@@ -92,6 +92,17 @@ body {
     transform: rotate(360deg);
   }
 }
+@keyframes drift-x {
+  to {
+    transform: translateX(-40px);
+  }
+}
+@keyframes pulse-soft {
+  50% {
+    transform: scale(1.6);
+    opacity: 0.05;
+  }
+}
 @keyframes sway {
   0%,
   100% {
