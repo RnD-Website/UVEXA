@@ -1,5 +1,5 @@
 import { footer, site } from "@/lib/site";
-import { Logo, Rails, Rosette } from "./primitives";
+import { Logo, MarkEmblem, Rails } from "./primitives";
 
 function Social({ label, d }: { label: string; d: string }) {
   return (
@@ -22,7 +22,7 @@ export function Footer() {
       <Rails dark />
       <div className="relative border-line-dark lg:mx-14 lg:border-x">
         <div className="pointer-events-none absolute left-8 top-20 hidden text-line-dark lg:block" aria-hidden>
-          <Rosette className="size-36" />
+          <MarkEmblem className="size-36" />
         </div>
         <div className="relative grid gap-12 px-6 pb-14 pt-16 sm:px-12 md:grid-cols-[1.3fr_1fr_1fr_1fr] lg:pl-56">
           <div>

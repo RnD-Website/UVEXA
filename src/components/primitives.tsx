@@ -25,6 +25,18 @@ export function Logo({ dark = false }: { dark?: boolean }) {
   );
 }
 
+/* Outline version of the M, used as a large decorative emblem on dark sections. */
+export function MarkEmblem({ className = "size-40" }: { className?: string }) {
+  const d = "M0 0L278 218V508L315 539L353 508V218L632 0V686H516V235L468 274V561L315 691L164 561V274L116 235V686H0Z";
+  return (
+    <svg viewBox="-80 -80 792 851" className={className} fill="none" stroke="currentColor" aria-hidden>
+      <path d={d} strokeWidth="1.5" vectorEffect="non-scaling-stroke" transform="translate(316 345) scale(1.18) translate(-316 -345)" strokeDasharray="3 5" />
+      <path d={d} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      <path d={d} strokeWidth="1" vectorEffect="non-scaling-stroke" transform="translate(316 345) scale(0.72) translate(-316 -345)" opacity="0.6" />
+    </svg>
+  );
+}
+
 /* ---------- Buttons ---------- */
 
 export function Button({

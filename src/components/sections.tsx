@@ -25,7 +25,7 @@ import {
 import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { faqs, features, logos, plans, stats, steps } from "@/lib/site";
-import { Botanical, Button, CountUp, HatchBand, Rails, Reveal, Rosette } from "./primitives";
+import { Botanical, Button, CountUp, HatchBand, MarkEmblem, Rails, Reveal } from "./primitives";
 
 const inner = "relative lg:mx-14 lg:border-x border-line";
 
@@ -507,7 +507,7 @@ export function Faq() {
       <Rails dark />
       <div className="relative border-line-dark lg:mx-14 lg:border-x">
         <div className="pointer-events-none absolute bottom-16 left-10 hidden text-line-dark lg:block" aria-hidden>
-          <Rosette className="size-44" spin />
+          <MarkEmblem className="size-44" />
         </div>
         <div className="dots-dark pointer-events-none absolute right-10 top-24 hidden size-40 rounded-full lg:block [mask-image:radial-gradient(circle,black_40%,transparent_70%)]" aria-hidden />
         <Reveal className="px-5 pt-20 text-center sm:pt-24">
