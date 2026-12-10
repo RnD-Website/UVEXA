@@ -17,9 +17,7 @@ export function Mark({ className = "size-6", color = "currentColor" }: { classNa
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <a href="#top" className="flex items-center gap-2.5" aria-label="Mavri AI home">
-      <span className={`flex size-8 items-center justify-center rounded-full border ${dark ? "border-white/25" : "border-ink/15"}`}>
-        <Mark className="size-3.5" />
-      </span>
+      <Mark className="size-5" />
       <span className="text-[19px] font-medium tracking-[-0.02em]">
         Mavri <span className={dark ? "text-sage" : "text-sage-deep"}>AI</span>
       </span>

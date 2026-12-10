@@ -31,15 +31,14 @@ export function Navbar() {
       <div className={`frame border-b transition-shadow duration-300 ${scrolled ? "border-line shadow-[0_8px_30px_-18px_rgba(17,17,17,0.25)]" : "border-line"}`}>
         <div className="flex h-[72px] items-center justify-between px-5 sm:px-10">
           <Logo />
-          <nav className="hidden items-center border border-line bg-paper/60 p-1 md:flex" aria-label="Main">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
             {site.nav.map((n) => (
               <a
                 key={n.href}
                 href={n.href}
                 className={`relative px-4 py-1.5 text-[13px] transition-colors duration-200 ${active === n.href ? "text-ink" : "text-muted hover:text-ink"}`}
               >
-                {active === n.href && <motion.span layoutId="nav-pill" className="absolute inset-0 border border-line bg-white" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
-                <span className="relative">{n.label}</span>
+                {n.label}
               </a>
             ))}
           </nav>
