@@ -1,135 +1,83 @@
-/* All brand copy lives here. Change the name and text in one place. */
+/* All Mavri AI copy lives here. Edit text in one place. */
 
 export const site = {
-  name: "Uvexa",
-  tagline: "AI agents for your operations inbox",
+  name: "Mavri AI",
+  tagline: "The AI workspace that runs your busywork",
   description:
-    "Uvexa reads every request that lands in your operations inbox, works out what it needs, and finishes the job in the tools you already use.",
-  announcement: "New: approval flows for agents that touch billing",
-  email: "hello@example.com",
+    "Mavri AI is the automation layer for modern teams. Agents that read your tools, follow your playbooks, and finish the repetitive work so your people can focus on the work that matters.",
+  announcement: "Mavri AI 2.0 — agents that finish tasks while you sleep",
+  email: "hello@mavri.ai",
   nav: [
-    { href: "/product", label: "Product" },
-    { href: "/solutions", label: "Solutions" },
-    { href: "/integrations", label: "Integrations" },
-    { href: "/pricing", label: "Pricing" },
+    { href: "#features", label: "Features" },
+    { href: "#solutions", label: "Solutions" },
+    { href: "#pricing", label: "Pricing" },
+    { href: "#about", label: "About" },
   ],
 };
 
-export const customers = ["Harbor & Pine", "Quillstack", "Mossbank", "Tern Labs", "Oddfield", "Cairnway"];
+export const logos = ["Fieldnote", "Arcwell", "Lumora", "Quillon", "Stackhaus", "Verdant"];
 
 export const stats = [
-  { value: "71%", label: "of requests closed without a person" },
-  { value: "4 min", label: "median time to resolution" },
-  { value: "38", label: "tools connected out of the box" },
+  { value: 4200, suffix: "+", label: "Teams automating daily" },
+  { value: 18, suffix: "M", label: "Tasks completed by agents" },
+  { value: 99.4, suffix: "%", label: "Run success rate", decimals: 1 },
+  { value: 320, suffix: "+", label: "Native integrations" },
 ];
 
 export const features = [
-  {
-    kicker: "01 / Read",
-    title: "It understands the request, not the keyword",
-    body: "Refund, address change, a vendor chasing an invoice. Uvexa reads the whole thread and its attachments, then names what is being asked.",
-  },
-  {
-    kicker: "02 / Decide",
-    title: "Your rules, written in plain language",
-    body: "Describe a policy the way you would brief a new hire. Agents follow it and cite the rule they used on every action.",
-  },
-  {
-    kicker: "03 / Act",
-    title: "The work happens in your own tools",
-    body: "Agents update the order, issue the credit and reply to the customer. Anything above your limit waits for a person to approve.",
-  },
-  {
-    kicker: "04 / Show",
-    title: "A full record of every step",
-    body: "Each request keeps a timeline of what the agent read, decided and changed, so audits take minutes.",
-  },
+  { icon: "bot", title: "Autonomous agents", body: "Agents that pick up a task, gather context across your tools, and see it through to done." },
+  { icon: "workflow", title: "Visual workflow builder", body: "Describe a process in plain words. Mavri drafts the workflow, you tweak it on a canvas." },
+  { icon: "brain", title: "Company knowledge", body: "Grounded in your docs, tickets and data, so every answer and action fits how you work." },
+  { icon: "plug", title: "320+ integrations", body: "Slack, Notion, HubSpot, Linear, Gmail, Postgres and more, connected in two clicks." },
+  { icon: "shield", title: "Guardrails & approvals", body: "Set limits per action. Anything sensitive waits for a human before it runs." },
+  { icon: "chart", title: "Live analytics", body: "See hours saved, run health and cost per workflow, updated in real time." },
 ];
 
-export const plans = [
-  {
-    name: "Starter",
-    price: "$0",
-    period: "for 14 days",
-    blurb: "Try Uvexa on one inbox.",
-    cta: "Start free",
-    featured: false,
-    points: ["1 inbox", "500 requests", "5 connected tools", "Email support"],
-  },
-  {
-    name: "Team",
-    price: "$490",
-    period: "per month",
-    blurb: "For an operations team running daily volume.",
-    cta: "Request demo",
-    featured: true,
-    points: ["5 inboxes", "10,000 requests", "All connected tools", "Approval flows", "Audit timeline"],
-  },
-  {
-    name: "Scale",
-    price: "Custom",
-    period: "annual",
-    blurb: "For several teams and stricter controls.",
-    cta: "Talk to us",
-    featured: false,
-    points: ["Unlimited inboxes", "Volume pricing", "Single sign-on", "Private deployment", "Named engineer"],
-  },
+export const steps = [
+  { n: "01", title: "Connect your stack", body: "Link the tools your team already uses. Mavri indexes context securely and never trains on your data." },
+  { n: "02", title: "Describe the outcome", body: "Write what you want done like you would brief a teammate. Mavri turns it into a reviewable workflow." },
+  { n: "03", title: "Let agents run", body: "Agents execute around the clock, escalate edge cases, and report every step back to you." },
 ];
+
+export const plans = {
+  personal: {
+    tag: "Personal",
+    title: "Free forever.",
+    blurb: "For individuals automating their own work",
+    cta: "Start building free",
+    points: ["Visual workflow builder", "100 agent runs per day", "10 integrations", "Community support", "7-day run history"],
+  },
+  teams: {
+    tag: "Teams",
+    monthly: 29,
+    annual: 24,
+    blurb: "For 2–50 people moving fast together",
+    cta: "Start 14-day trial",
+    points: ["Everything in Personal, no limits", "Unlimited agent runs", "All 320+ integrations", "Shared knowledge base", "Approvals & audit log"],
+  },
+  enterprise: {
+    tag: "Enterprise",
+    title: "Custom",
+    blurb: "For 50+ people with security & compliance needs",
+    cta: "Talk to sales",
+    note: "Avg. response time: 2 business hours",
+  },
+};
 
 export const faqs = [
   {
-    q: "What counts as a request?",
-    a: "One thread that an agent picks up, however many messages it contains. Threads the agent only labels are not counted.",
+    q: "How is Mavri AI different from other automation tools?",
+    a: "Classic automation tools follow fixed if-this-then-that rules. Mavri agents understand the task, pull context from your tools, handle exceptions and ask for approval when needed, so you automate whole processes rather than single triggers.",
   },
-  {
-    q: "Can an agent act without approval?",
-    a: "Only inside the limits you set. You choose which actions run on their own and which wait for a person.",
-  },
-  {
-    q: "How long does setup take?",
-    a: "Most teams connect an inbox and two tools in an afternoon, then spend a week watching agents in draft mode before turning actions on.",
-  },
-  {
-    q: "Where is our data kept?",
-    a: "In the region you choose at signup. Scale plans can run inside your own cloud account.",
-  },
+  { q: "Do you train on my data?", a: "No. Your data is only used to run your workflows. It is encrypted in transit and at rest, and never used to train any model." },
+  { q: "Can I migrate my existing workflows?", a: "Yes. Import from popular automation tools in one click, or paste a description and Mavri rebuilds the workflow for you." },
+  { q: "Which tools and models are supported?", a: "Over 320 native integrations plus any REST API or webhook. You can choose the underlying model per workflow, or let Mavri pick." },
+  { q: "Is there a human-in-the-loop mode?", a: "Every action can require approval. Start in draft mode, review what agents propose, then let trusted workflows run on their own." },
+  { q: "Can I self-host?", a: "Enterprise plans can run Mavri inside your own cloud account with single sign-on, data residency and a dedicated engineer." },
 ];
 
-export const posts = [
-  {
-    slug: "draft-mode-first",
-    title: "Why every agent should start in draft mode",
-    date: "2026-10-28",
-    tag: "Practice",
-    excerpt: "A week of watching an agent propose actions teaches you more than a month of prompt tuning.",
-    body: [
-      "The fastest way to lose a team's trust in automation is to let it act on day one. The second fastest is to never let it act at all.",
-      "Draft mode sits between the two. The agent reads each request and writes down what it would do, and a person either accepts the draft or corrects it. Every correction becomes a rule.",
-      "After a week you have two things: a list of rules written from real cases, and a number for how often the agent was right. Turn actions on for the request types where that number is high, and keep the rest in draft.",
-    ],
-  },
-  {
-    slug: "policies-in-plain-language",
-    title: "Write policies the way you brief a new hire",
-    date: "2026-10-09",
-    tag: "Product",
-    excerpt: "Decision trees break on the second exception. Sentences cope with it.",
-    body: [
-      "Operations policies usually live in a document that people read once. The moment they are turned into a flowchart, the exceptions fall off the edge.",
-      "Uvexa keeps the policy as text. You write that refunds under fifty dollars go through unless the customer has had three this quarter, and the agent applies that sentence and quotes it in the record.",
-      "When the policy changes, you edit the sentence. Nothing has to be rebuilt.",
-    ],
-  },
-  {
-    slug: "measuring-resolution",
-    title: "Resolution rate is the only number that matters",
-    date: "2026-09-17",
-    tag: "Metrics",
-    excerpt: "Deflection counts conversations that ended. Resolution counts problems that went away.",
-    body: [
-      "A request is resolved when the thing the person asked for has happened and they did not write back about it within a week.",
-      "That is a harder number to move than deflection, and it is the one your customers feel. We report it per request type so you can see where agents help and where they do not yet.",
-      "If a tool cannot show you this number, ask what it is counting instead.",
-    ],
-  },
+export const footer = [
+  { title: "Product", links: ["AI Agents", "Workflow builder", "Integrations", "Docs"] },
+  { title: "Company", links: ["About", "Blog", "Pricing", "Changelog"] },
+  { title: "Resources", links: ["Templates", "Community", "Security", "Status"] },
 ];

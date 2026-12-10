@@ -1,35 +1,35 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   Brand tokens. Replace these hex codes with your own brand colours.
-   ------------------------------------------------------------------ */
+/* Mavri AI palette: monochrome foundation, subtle sage accent (70 / 20 / 10). */
 :root {
-  --paper: #f6f2ea; /* page background */
-  --paper-2: #ede7db; /* raised / alternate background */
-  --ink: #15181b; /* main text */
-  --ink-soft: #5d625f; /* secondary text */
-  --line: #cfc8ba; /* dashed rules and borders */
-  --accent: #e8452c; /* primary brand colour */
-  --accent-ink: #ffffff; /* text on the accent colour */
-  --pop: #bff0d4; /* highlight colour */
+  --ink: #111111;
+  --white: #ffffff;
+  --paper: #f5f5f2;
+  --sage: #a5b59a;
+  --sage-soft: #dfe6d8;
+  --sage-deep: #5f6f55; /* sage dark enough for text on light backgrounds */
+  --muted: #6b6b66;
+  --line: #e4e4de;
+  --line-dark: #2a2a28;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
   --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-sage-deep: var(--sage-deep);
+  --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-pop: var(--pop);
+  --color-line-dark: var(--line-dark);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -40,23 +40,35 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--sage);
+  color: var(--ink);
 }
 
 @layer components {
-  .shell {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  .frame {
+    @apply relative mx-auto w-full max-w-[1240px] border-x border-line bg-white;
   }
-  .label {
-    @apply font-mono text-xs uppercase tracking-[0.22em] text-ink-soft;
+  .serif {
+    font-family: var(--font-serif);
+    @apply font-normal leading-[1.02] tracking-[-0.01em];
   }
-  .display {
-    font-family: var(--font-display);
-    @apply font-medium leading-[1] tracking-[-0.04em];
+  /* vertical hatch used on the side rails and dividers */
+  .hatch {
+    background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 6px);
   }
-  .rule {
-    @apply border-t border-dashed border-line;
+  .hatch-dark {
+    background-image: repeating-linear-gradient(90deg, var(--line-dark) 0 1px, transparent 1px 6px);
+  }
+  .dots {
+    background-image: radial-gradient(circle, #d6d6cf 1px, transparent 1.2px);
+    background-size: 10px 10px;
+  }
+  .dots-dark {
+    background-image: radial-gradient(circle, #2e2e2b 1px, transparent 1.2px);
+    background-size: 10px 10px;
+  }
+  .scanlines {
+    background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px 6px);
   }
 }
 
@@ -67,53 +79,35 @@ body {
 }
 @keyframes dash {
   to {
-    stroke-dashoffset: -24;
-  }
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-16px);
-  }
-}
-@keyframes pulse-ring {
-  from {
-    transform: scale(0.75);
-    opacity: 0.6;
-  }
-  to {
-    transform: scale(1.45);
-    opacity: 0;
-  }
-}
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(60px, 30px) scale(1.15);
-  }
-}
-@keyframes grow-x {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+    stroke-dashoffset: -20;
   }
 }
 @keyframes blink {
   50% {
-    opacity: 0.25;
+    opacity: 0;
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+@keyframes flutter {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate(10px, -14px) rotate(6deg);
   }
 }
 
