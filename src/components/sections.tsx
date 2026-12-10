@@ -507,32 +507,32 @@ export function Pricing() {
 export function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="faq" className="relative bg-ink text-white">
-      <Rails dark />
-      <div className="relative border-line-dark lg:mx-14 lg:border-x">
-        <div className="pointer-events-none absolute bottom-16 left-10 hidden text-line-dark lg:block" aria-hidden>
+    <section id="faq" className="relative border-t border-line bg-white">
+      <Rails />
+      <div className="relative border-line lg:mx-14 lg:border-x">
+        <div className="pointer-events-none absolute bottom-16 left-10 hidden text-[#e4e4de] lg:block" aria-hidden>
           <MarkEmblem className="size-44" />
         </div>
-        <div className="dots-dark pointer-events-none absolute right-10 top-24 hidden size-40 rounded-full lg:block [mask-image:radial-gradient(circle,black_40%,transparent_70%)]" aria-hidden />
+        <div className="dots pointer-events-none absolute right-10 top-24 hidden size-40 rounded-full lg:block [mask-image:radial-gradient(circle,black_40%,transparent_70%)]" aria-hidden />
         <Reveal className="px-5 pt-20 text-center sm:pt-24">
           <h2 className="serif text-[40px] sm:text-[56px]">Frequently Asked.</h2>
         </Reveal>
         <div className="relative mx-auto mt-12 max-w-[720px] px-5 pb-24">
-          <div className="border border-line-dark bg-[#161615] p-2">
+          <div className="border border-line bg-white p-2">
             {faqs.map((f, i) => {
               const isOpen = open === i;
               return (
-                <div key={f.q} className={`border-b border-line-dark last:border-b-0 ${isOpen ? "bg-[#1c1c1a]" : ""}`}>
+                <div key={f.q} className={`border-b border-line last:border-b-0 ${isOpen ? "bg-paper" : ""}`}>
                   <button onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-6 px-4 py-4 text-left">
-                    <span className={`serif text-[18px] transition-colors sm:text-[19px] ${isOpen ? "text-white" : "text-white/55 hover:text-white/85"}`}>{f.q}</span>
-                    <span className={`flex size-5 shrink-0 items-center justify-center border text-[12px] transition-colors ${isOpen ? "border-white bg-white text-ink" : "border-white/25 text-white/50"}`}>
+                    <span className={`serif text-[18px] transition-colors sm:text-[19px] ${isOpen ? "text-ink" : "text-muted hover:text-ink"}`}>{f.q}</span>
+                    <span className={`flex size-5 shrink-0 items-center justify-center border text-[12px] transition-colors ${isOpen ? "border-ink bg-ink text-white" : "border-line text-muted"}`}>
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
-                        <p className="max-w-[580px] px-4 pb-5 text-[14px] leading-relaxed text-white/55">{f.a}</p>
+                        <p className="max-w-[580px] px-4 pb-5 text-[14px] leading-relaxed text-muted">{f.a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -542,7 +542,7 @@ export function Faq() {
           </div>
         </div>
       </div>
-      <HatchBand dark />
+      <HatchBand />
     </section>
   );
 }
