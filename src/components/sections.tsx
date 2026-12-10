@@ -22,7 +22,7 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
-import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { faqs, features, logos, plans, stats, steps } from "@/lib/site";
 import { Backdrop, Button, CountUp, HatchBand, inner, MarkEmblem, Rails, Reveal, SectionHeading, Segmented } from "./primitives";
@@ -182,40 +182,118 @@ export function Features() {
 
 /* ---------------- 06 How it works ---------------- */
 
-const stepArt = [
-  // connect: tool grid
-  () => (
-    <div className="grid grid-cols-4 gap-2">
-      {[Mail, MessageSquare, Layers, Zap, Hexagon, Feather, Sun, Leaf].map((I, i) => (
-        <motion.span key={i} initial={{ opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.1 + i * 0.06 }} className={`flex aspect-square items-center justify-center rounded-md border ${i === 1 || i === 4 ? "border-sage bg-sage-soft" : "border-line bg-white"}`}>
-          <I className="size-4 text-ink/70" strokeWidth={1.6} />
-        </motion.span>
-      ))}
-    </div>
-  ),
-  // describe: prompt
-  () => (
-    <div className="rounded-md border border-line bg-white p-3 text-[12px]">
-      <p className="text-muted">Describe the outcome</p>
-      <p className="mt-2 leading-relaxed">“Every Monday, summarize churn risk from support tickets and post it to #cs-leads.”</p>
-      <div className="mt-3 flex items-center justify-between">
-        <span className="rounded bg-sage-soft px-1.5 py-0.5 text-[10px] text-sage-deep">4 steps drafted</span>
-        <span className="flex size-6 items-center justify-center rounded bg-ink text-white"><ArrowRight className="size-3" /></span>
+/* Each step card plays a short loop while it is on screen. */
+function useLoop<E extends HTMLElement = HTMLDivElement>(steps: number, ms: number) {
+  const ref = useRef<E>(null);
+  const inView = useInView(ref, { margin: "-80px" });
+  const reduce = useReducedMotion();
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const id = setInterval(() => setT((n) => (n + 1) % steps), ms);
+    return () => clearInterval(id);
+  }, [inView, reduce, steps, ms]);
+  // With reduced motion, show the finished state instead of looping.
+  return { ref, t: reduce ? steps - 1 : t };
+}
+
+const tools = [Mail, MessageSquare, Layers, Zap, Hexagon, Feather, Sun, Leaf];
+const connectOrder = [1, 4, 6, 0, 3, 7, 2, 5];
+
+/* 01 · Connect: tools link up one by one, then the set resets. */
+function ConnectArt() {
+  const { ref, t } = useLoop(connectOrder.length + 3, 650);
+  const linked = new Set(connectOrder.slice(0, Math.min(t, connectOrder.length)));
+  const latest = t > 0 && t <= connectOrder.length ? connectOrder[t - 1] : -1;
+  return (
+    <div ref={ref}>
+      <div className="grid grid-cols-4 gap-2">
+        {tools.map((I, i) => {
+          const on = linked.has(i);
+          return (
+            <motion.span
+              key={i}
+              animate={{ scale: latest === i ? [1, 1.12, 1] : 1 }}
+              transition={{ duration: 0.45 }}
+              className={`relative flex aspect-square items-center justify-center rounded-md border transition-colors duration-500 ${on ? "border-sage bg-sage-soft" : "border-line bg-white"}`}
+            >
+              <I className={`size-4 transition-colors duration-500 ${on ? "text-sage-deep" : "text-ink/40"}`} strokeWidth={1.6} />
+              {on && <span className="absolute right-1 top-1 size-1.5 rounded-full bg-sage" />}
+            </motion.span>
+          );
+        })}
+      </div>
+      <div className="mt-3 flex items-center justify-between font-mono text-[10.5px] text-muted">
+        <span>{linked.size === tools.length ? "All tools connected" : "Connecting…"}</span>
+        <span className="tabular-nums">{linked.size}/{tools.length}</span>
       </div>
     </div>
-  ),
-  // automate: run list
-  () => (
-    <ul className="space-y-1.5 text-[12px]">
-      {["Pulled 214 tickets", "Scored churn risk", "Approved by @lena", "Posted to #cs-leads"].map((t, i) => (
-        <motion.li key={t} initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.15 + i * 0.12 }} className="flex items-center gap-2 rounded-md border border-line bg-white px-2.5 py-2">
-          <CircleCheck className="size-3.5 text-sage-deep" /> {t}
-          <span className="ml-auto font-mono text-[10px] text-muted">{((i + 1) * 0.4).toFixed(1)}s</span>
-        </motion.li>
-      ))}
+  );
+}
+
+/* 02 · Describe: the brief types itself, then Mavri drafts the steps. */
+const brief = "Every Monday, summarize churn risk from support tickets and post it to #cs-leads.";
+function DescribeArt() {
+  // 55ms ticks: type 3 chars per tick, then one drafted step every 8 ticks, then hold ~2s.
+  const chars = brief.length;
+  const typeTicks = Math.ceil(chars / 3);
+  const { ref, t } = useLoop(typeTicks + 6 + 4 * 8 + 36, 55);
+  const typed = Math.min(chars, t * 3);
+  const done = typed >= chars;
+  const drafted = Math.max(0, Math.min(4, Math.floor((t - typeTicks - 6) / 8) + 1));
+  return (
+    <div ref={ref} className="rounded-md border border-line bg-white p-3 text-[12px]">
+      <p className="text-muted">Describe the outcome</p>
+      <p className="mt-2 min-h-[58px] leading-relaxed">
+        “{brief.slice(0, typed)}
+        {done ? "”" : <span className="ml-px inline-block h-3 w-[5px] translate-y-0.5 bg-ink [animation:blink_1s_steps(1)_infinite]" />}
+      </p>
+      <div className="mt-3 flex items-center justify-between">
+        <span className={`rounded px-1.5 py-0.5 text-[10px] transition-colors duration-300 ${drafted ? "bg-sage-soft text-sage-deep" : "bg-paper text-muted"}`}>
+          {drafted ? `${drafted} step${drafted > 1 ? "s" : ""} drafted` : done ? "Drafting…" : "Typing…"}
+        </span>
+        <motion.span
+          animate={{ scale: drafted === 4 ? [1, 1.15, 1] : 1 }}
+          transition={{ duration: 0.5 }}
+          className={`flex size-6 items-center justify-center rounded text-white transition-colors duration-300 ${done ? "bg-ink" : "bg-ink/30"}`}
+        >
+          <ArrowRight className="size-3" />
+        </motion.span>
+      </div>
+    </div>
+  );
+}
+
+/* 03 · Run: each task spins, then checks off with its timing. */
+const runSteps = ["Pulled 214 tickets", "Scored churn risk", "Approved by @lena", "Posted to #cs-leads"];
+function RunArt() {
+  const { ref, t } = useLoop<HTMLUListElement>(runSteps.length * 2 + 4, 450);
+  return (
+    <ul ref={ref} className="space-y-1.5 text-[12px]">
+      {runSteps.map((label, i) => {
+        const state = t >= i * 2 + 2 ? "done" : t >= i * 2 + 1 ? "run" : "wait";
+        return (
+          <li
+            key={label}
+            className={`flex items-center gap-2 rounded-md border px-2.5 py-2 transition-colors duration-300 ${state === "run" ? "border-sage bg-sage-soft/50" : "border-line bg-white"} ${state === "wait" ? "text-muted" : ""}`}
+          >
+            {state === "done" ? (
+              <motion.span initial={{ scale: 0.5 }} animate={{ scale: 1 }}><CircleCheck className="size-3.5 text-sage-deep" /></motion.span>
+            ) : state === "run" ? (
+              <span className="size-3.5 animate-spin rounded-full border-[1.5px] border-sage border-t-transparent" />
+            ) : (
+              <span className="size-3.5 rounded-full border-[1.5px] border-line" />
+            )}
+            {label}
+            <span className="ml-auto font-mono text-[10px] text-muted">{state === "done" ? `${((i + 1) * 0.4).toFixed(1)}s` : state === "run" ? "running" : "queued"}</span>
+          </li>
+        );
+      })}
     </ul>
-  ),
-];
+  );
+}
+
+const stepArt = [ConnectArt, DescribeArt, RunArt];
 
 export function HowItWorks() {
   return (
