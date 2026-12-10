@@ -329,7 +329,7 @@ export function Showcase() {
           <p className="mx-auto mt-4 max-w-lg text-[15px] text-muted">Pick a team to see the kind of workflow Mavri runs for them on day one.</p>
         </Reveal>
         <div className="mt-10 flex justify-center px-5">
-          <div className="flex flex-wrap justify-center gap-1" role="tablist">
+          <div className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full bg-paper p-1.5" role="tablist">
             {solutions.map((x, j) => (
               <button key={x.team} role="tab" aria-selected={i === j} onClick={() => setI(j)} className={`relative rounded-full px-4 py-2 text-[13.5px] transition-colors duration-300 sm:px-5 ${i === j ? "text-white" : "text-muted hover:text-ink"}`}>
                 {i === j && <motion.span layoutId="sol-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
