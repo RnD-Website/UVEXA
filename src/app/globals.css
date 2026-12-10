@@ -3,23 +3,27 @@
 /* Mavri AI palette: monochrome foundation, subtle sage accent (70 / 20 / 10). */
 :root {
   --ink: #111111;
+  --ink-soft: #2a2a28; /* hover state for ink surfaces */
   --white: #ffffff;
   --paper: #f5f5f2;
   --sage: #a5b59a;
   --sage-soft: #dfe6d8;
   --sage-deep: #5f6f55; /* sage dark enough for text on light backgrounds */
   --muted: #6b6b66;
+  --faint: #9a9a94; /* decorative grey: logos, placeholders */
   --line: #e4e4de;
   --line-dark: #2a2a28;
 }
 
 @theme inline {
   --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-paper: var(--paper);
   --color-sage: var(--sage);
   --color-sage-soft: var(--sage-soft);
   --color-sage-deep: var(--sage-deep);
   --color-muted: var(--muted);
+  --color-faint: var(--faint);
   --color-line: var(--line);
   --color-line-dark: var(--line-dark);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -63,13 +67,6 @@ body {
     background-image: radial-gradient(circle, #d6d6cf 1px, transparent 1.2px);
     background-size: 10px 10px;
   }
-  .dots-dark {
-    background-image: radial-gradient(circle, #2e2e2b 1px, transparent 1.2px);
-    background-size: 10px 10px;
-  }
-  .scanlines {
-    background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px 6px);
-  }
 }
 
 @keyframes marquee {
@@ -85,40 +82,6 @@ body {
 @keyframes blink {
   50% {
     opacity: 0;
-  }
-}
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes drift-x {
-  to {
-    transform: translateX(-40px);
-  }
-}
-@keyframes pulse-soft {
-  50% {
-    transform: scale(1.6);
-    opacity: 0.05;
-  }
-}
-@keyframes sway {
-  0%,
-  100% {
-    transform: rotate(-1.5deg);
-  }
-  50% {
-    transform: rotate(1.5deg);
-  }
-}
-@keyframes flutter {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(-6deg);
-  }
-  50% {
-    transform: translate(10px, -14px) rotate(6deg);
   }
 }
 

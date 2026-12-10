@@ -36,7 +36,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50">
       <div className={`frame border-b transition-shadow duration-300 ${scrolled ? "border-line shadow-[0_8px_30px_-18px_rgba(17,17,17,0.25)]" : "border-line"}`}>
-        <div className="flex h-[72px] items-center justify-between px-5 sm:px-10">
+        <div className="flex h-[72px] items-center justify-between px-5 sm:px-8 lg:px-[88px]">
           <Logo />
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
             {site.nav.map((n) => (

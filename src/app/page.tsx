@@ -16,7 +16,7 @@ export default function Home() {
         <Pricing />
         <Faq />
       </main>
-      <div className="frame border-line-dark">
+      <div className="frame border-line-dark bg-ink">
         <Footer />
       </div>
     </div>

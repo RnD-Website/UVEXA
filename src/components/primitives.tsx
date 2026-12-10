@@ -40,34 +40,120 @@ export function MarkEmblem({ className = "size-40" }: { className?: string }) {
 
 /* ---------- Buttons ---------- */
 
+/* The one button used across the site. Square corners, two heights.
+   primary: ink on light sections · ghost: outlined, light sections
+   light: white on dark sections · ghostDark: outlined, dark sections */
 export function Button({
   href = "#pricing",
   children,
   variant = "primary",
   size = "md",
   arrow = true,
+  className = "",
 }: {
   href?: string;
   children: ReactNode;
-  variant?: "primary" | "ghost" | "light";
+  variant?: "primary" | "ghost" | "light" | "ghostDark";
   size?: "sm" | "md";
   arrow?: boolean;
+  className?: string;
 }) {
   const base =
-    "group relative inline-flex items-center gap-2 overflow-hidden whitespace-nowrap font-medium transition-colors duration-300";
+    "group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap font-medium transition-colors duration-300";
   const sizes = size === "sm" ? "h-9 px-3.5 text-[13px]" : "h-11 px-5 text-sm";
   const variants = {
-    primary: "bg-ink text-white hover:bg-[#2a2a28]",
+    primary: "bg-ink text-white hover:bg-ink-soft",
     ghost: "border border-line bg-white text-ink hover:border-ink",
     light: "bg-white text-ink hover:bg-sage-soft",
+    ghostDark: "border border-line-dark text-white hover:border-white/60",
   };
   return (
-    <a href={href} className={`${base} ${sizes} ${variants[variant]}`}>
-      <span className="relative">{children}</span>
+    <a href={href} className={`${base} ${sizes} ${variants[variant]} ${className}`}>
+      <span className="relative inline-flex items-center gap-2">{children}</span>
       {arrow && <ArrowRight className="relative size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />}
     </a>
   );
 }
+
+/* Pill switcher with a sliding ink thumb: the Solutions tabs and the billing toggle. */
+export function Segmented<T extends string>({
+  id,
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  id: string;
+  options: { value: T; label: ReactNode }[];
+  value: T;
+  onChange: (v: T) => void;
+  label: string;
+}) {
+  return (
+    <div className="flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full bg-paper p-1.5" role="tablist" aria-label={label}>
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <button
+            key={o.value}
+            role="tab"
+            aria-selected={on}
+            onClick={() => onChange(o.value)}
+            className={`relative rounded-full px-4 py-2 text-[13.5px] transition-colors duration-300 sm:px-5 ${on ? "text-white" : "text-muted hover:text-ink"}`}
+          >
+            {on && <motion.span layoutId={`${id}-thumb`} className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
+            <span className="relative">{o.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ---------- Section heading ---------- */
+
+/* Centered serif title + lead, with the same top spacing in every section. */
+export function SectionHeading({
+  title,
+  lead,
+  dark = false,
+  className = "",
+}: {
+  title: ReactNode;
+  lead?: ReactNode;
+  dark?: boolean;
+  className?: string;
+}) {
+  return (
+    <Reveal className={`px-5 pt-20 text-center sm:pt-24 ${className}`}>
+      <h2 className="serif text-balance text-[40px] sm:text-[56px]">{title}</h2>
+      {lead && <p className={`mx-auto mt-4 max-w-lg text-[15px] leading-relaxed ${dark ? "text-white/55" : "text-muted"}`}>{lead}</p>}
+    </Reveal>
+  );
+}
+
+/* Small boxed label hanging from a section's top border (hero announcement, footer). */
+export function HangingTag({ children, href, dark = false }: { children: ReactNode; href?: string; dark?: boolean }) {
+  const cls = `group border-x border-b px-5 py-3 text-[13px] transition-colors sm:px-10 ${
+    dark ? "border-line-dark bg-ink text-white/60 hover:text-white" : "border-line bg-white text-muted hover:text-ink"
+  }`;
+  const body = (
+    <>
+      <span className="mr-2 inline-block size-1.5 rounded-full bg-sage align-middle" />
+      {children}
+      {href && <span className="ml-1.5 inline-block transition-transform group-hover:translate-x-0.5">→</span>}
+    </>
+  );
+  return (
+    <div className="relative flex justify-center">
+      {href ? <a href={href} className={cls}>{body}</a> : <p className={cls}>{body}</p>}
+    </div>
+  );
+}
+
+/* Content column between the side rails: every section's inner box. */
+export const inner = "relative border-line lg:mx-14 lg:border-x";
+export const innerDark = "relative border-line-dark lg:mx-14 lg:border-x";
 
 /* ---------- Motion ---------- */
 
@@ -110,7 +196,7 @@ export function Rails({ dark = false, rosettes = 0 }: { dark?: boolean; rosettes
   const col = (side: "left-0" | "right-0") => (
     <div className={`pointer-events-none absolute inset-y-0 ${side} hidden w-14 flex-col items-center justify-around border-line lg:flex ${dark ? "hatch-dark" : "hatch"}`} aria-hidden>
       {Array.from({ length: rosettes }, (_, i) => (
-        <span key={i} className={`${dark ? "bg-ink text-line-dark" : "bg-white text-[#d9d9d2]"}`}>
+        <span key={i} className={`${dark ? "bg-ink text-line-dark" : "bg-white text-line"}`}>
           <MarkEmblem className="size-11" />
         </span>
       ))}

@@ -25,9 +25,7 @@ import {
 import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { faqs, features, logos, plans, stats, steps } from "@/lib/site";
-import { Backdrop, CountUp, HatchBand, MarkEmblem, Rails, Reveal } from "./primitives";
-
-const inner = "relative lg:mx-14 lg:border-x border-line";
+import { Backdrop, Button, CountUp, HatchBand, inner, MarkEmblem, Rails, Reveal, SectionHeading, Segmented } from "./primitives";
 
 /* ---------------- 04 Trust ---------------- */
 
@@ -48,23 +46,26 @@ export function Trust() {
           {[...logos, ...logos].map((name, i) => {
             const Icon = logoIcons[i % logoIcons.length];
             return (
-              <span key={i} className="mx-10 flex items-center gap-2.5 text-[22px] font-semibold tracking-tight text-[#9a9a94] transition-colors duration-300 hover:text-ink">
+              <span key={i} className="mx-10 flex items-center gap-2.5 text-[22px] font-semibold tracking-tight text-faint transition-colors duration-300 hover:text-ink">
                 <Icon className="size-6" strokeWidth={1.8} /> {name}
               </span>
             );
           })}
         </div>
       </div>
-      <div className={inner}>
-        <div className="grid grid-cols-2 lg:grid-cols-4">
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.08} className={`border-line px-6 py-10 text-center ${i % 2 ? "" : "border-r"} ${i < 2 ? "border-b lg:border-b-0" : ""} lg:border-r lg:last:border-r-0`}>
-              <p className="serif text-5xl sm:text-6xl">
-                <CountUp value={s.value} decimals={s.decimals} suffix={s.suffix} />
-              </p>
-              <p className="mt-2 text-[13px] text-muted">{s.label}</p>
-            </Reveal>
-          ))}
+      <div className="relative">
+        <Rails />
+        <div className={inner}>
+          <div className="grid grid-cols-2 lg:grid-cols-4">
+            {stats.map((s, i) => (
+              <Reveal key={s.label} delay={i * 0.08} className={`border-line px-6 py-10 text-center ${i % 2 ? "" : "border-r"} ${i < 2 ? "border-b lg:border-b-0" : ""} lg:border-r lg:last:border-r-0`}>
+                <p className="serif text-5xl sm:text-6xl">
+                  <CountUp value={s.value} decimals={s.decimals} suffix={s.suffix} />
+                </p>
+                <p className="mt-2 text-[13px] text-muted">{s.label}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -137,7 +138,7 @@ function PromptCard() {
         {shown < promptSteps.length && <span className="inline-block h-3.5 w-1.5 translate-y-0.5 bg-ink [animation:blink_1s_steps(1)_infinite]" />}
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2 text-[13px]">
-        <button className="rounded-md bg-ink px-3.5 py-2 text-white transition-colors hover:bg-[#2a2a28]">Apply workflow</button>
+        <button className="rounded-md bg-ink px-3.5 py-2 text-white transition-colors hover:bg-ink-soft">Apply workflow</button>
         <button className="rounded-md border border-line px-3.5 py-2 transition-colors hover:border-ink">Refine</button>
         <button className="px-2 py-2 text-muted transition-colors hover:text-ink">Open in builder</button>
       </div>
@@ -167,7 +168,7 @@ export function Features() {
                 <span className="flex size-10 items-center justify-center border border-line transition-colors duration-300 group-hover:border-sage group-hover:bg-sage-soft">
                   <Icon className="size-4.5" strokeWidth={1.6} />
                 </span>
-                <h3 className="mt-6 text-[17px] font-medium tracking-tight">{f.title}</h3>
+                <h3 className="mt-6 text-[18px] font-medium tracking-tight">{f.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-muted">{f.body}</p>
                 <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-sage transition-transform duration-500 group-hover:scale-x-100" />
               </Reveal>
@@ -221,10 +222,7 @@ export function HowItWorks() {
     <section id="how" className="relative border-t border-line">
       <Rails rosettes={3} />
       <div className={inner}>
-        <Reveal className="px-5 pt-20 text-center sm:pt-24">
-          <h2 className="serif text-[40px] sm:text-[56px]">From Idea To Autopilot.</h2>
-          <p className="mx-auto mt-4 max-w-md text-[15px] text-muted">Three steps. No scripts, no brittle triggers, no week-long setup.</p>
-        </Reveal>
+        <SectionHeading title="From Idea To Autopilot." lead="Three steps. No scripts, no brittle triggers, no week-long setup." />
         <div className="relative mt-14 grid border-t border-line md:grid-cols-3">
           {/* animated connector line */}
           <svg className="pointer-events-none absolute left-0 top-[52px] hidden h-2 w-full md:block" preserveAspectRatio="none" viewBox="0 0 100 2" aria-hidden>
@@ -235,7 +233,7 @@ export function HowItWorks() {
             return (
               <Reveal key={s.n} delay={i * 0.12} className="relative border-b border-line p-8 md:border-b-0 md:border-r md:last:border-r-0">
                 <span className="relative z-10 flex size-11 items-center justify-center rounded-full border border-line bg-white font-mono text-[12px]">{s.n}</span>
-                <h3 className="mt-6 text-[19px] font-medium tracking-tight">{s.title}</h3>
+                <h3 className="mt-6 text-[18px] font-medium tracking-tight">{s.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-muted">{s.body}</p>
                 <div className="dots mt-8 rounded-lg border border-line p-4">
                   <Art />
@@ -324,19 +322,9 @@ export function Showcase() {
     <section id="solutions" className="relative border-t border-line">
       <Rails />
       <div className={inner}>
-        <Reveal className="px-5 pt-20 text-center sm:pt-24">
-          <h2 className="serif text-[40px] sm:text-[56px]">One Platform. Every Team.</h2>
-          <p className="mx-auto mt-4 max-w-lg text-[15px] text-muted">Pick a team to see the kind of workflow Mavri runs for them on day one.</p>
-        </Reveal>
+        <SectionHeading title="One Platform. Every Team." lead="Pick a team to see the kind of workflow Mavri runs for them on day one." />
         <div className="mt-10 flex justify-center px-5">
-          <div className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-full bg-paper p-1.5" role="tablist">
-            {solutions.map((x, j) => (
-              <button key={x.team} role="tab" aria-selected={i === j} onClick={() => setI(j)} className={`relative rounded-full px-4 py-2 text-[13.5px] transition-colors duration-300 sm:px-5 ${i === j ? "text-white" : "text-muted hover:text-ink"}`}>
-                {i === j && <motion.span layoutId="sol-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
-                <span className="relative">{x.team}</span>
-              </button>
-            ))}
-          </div>
+          <Segmented id="solutions" label="Choose a team" value={s.team} onChange={(t) => setI(solutions.findIndex((x) => x.team === t))} options={solutions.map((x) => ({ value: x.team, label: x.team }))} />
         </div>
         <div className="mt-12 grid border-t border-line lg:grid-cols-[0.8fr_1.2fr]">
           <div className="border-b border-line p-8 sm:p-12 lg:border-b-0 lg:border-r">
@@ -408,43 +396,34 @@ export function Pricing() {
     <section id="pricing" className="relative border-t border-line">
       <Rails />
       <div className={inner}>
-        <Reveal className="px-5 pt-20 text-center sm:pt-24">
-          <h2 className="serif text-[40px] sm:text-[56px]">Simple, Honest Pricing.</h2>
-          <p className="mx-auto mt-4 max-w-md text-[15px] text-muted">Start free. Upgrade when your team does.</p>
-        </Reveal>
-        <div className="mt-10 flex justify-center">
-          <div className="flex items-center gap-3 border border-line px-4 py-2.5 text-[13px]">
-            <button onClick={() => setAnnual(true)} className={annual ? "text-ink" : "text-muted"}>
-              Annual · <span className="text-sage-deep">save 17%</span>
-            </button>
-            <button
-              role="switch"
-              aria-checked={!annual}
-              aria-label="Toggle monthly billing"
-              onClick={() => setAnnual((a) => !a)}
-              className="relative h-5 w-9 rounded-sm bg-paper ring-1 ring-line"
-            >
-              <motion.span className="absolute top-0.5 size-4 rounded-[3px] bg-ink" animate={{ left: annual ? 2 : 18 }} transition={{ type: "spring", stiffness: 500, damping: 32 }} />
-            </button>
-            <button onClick={() => setAnnual(false)} className={!annual ? "text-ink" : "text-muted"}>Monthly</button>
-          </div>
+        <SectionHeading title="Simple, Honest Pricing." lead="Start free. Upgrade when your team does." />
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3 px-5">
+          <Segmented
+            id="billing"
+            label="Billing period"
+            value={annual ? "annual" : "monthly"}
+            onChange={(v) => setAnnual(v === "annual")}
+            options={[
+              { value: "annual", label: "Annual" },
+              { value: "monthly", label: "Monthly" },
+            ]}
+          />
+          <span className="rounded bg-sage-soft px-2 py-1 text-[12px] text-sage-deep">Save 17% annually</span>
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-[860px] gap-4 px-5 pb-4 md:grid-cols-2">
+        <div className="mx-auto mt-10 grid max-w-[860px] gap-4 px-5 pb-24 md:grid-cols-2">
           {/* Personal */}
           <Reveal className="border border-line p-2">
             <div className="bg-paper p-6">
               <p className="text-[12px] text-muted">{plans.personal.tag}</p>
-              <p className="mt-5 text-[30px] tracking-tight">{plans.personal.title}</p>
-              <p className="mt-1 text-[13px] text-muted">{plans.personal.blurb}</p>
-              <a href="#cta" className="mt-6 flex h-10 items-center justify-center gap-1.5 border border-line bg-white text-[13px] transition-colors hover:border-ink">
-                {plans.personal.cta} <ArrowRight className="size-3.5" />
-              </a>
+              <p className="serif mt-5 text-[40px] leading-none">{plans.personal.title}</p>
+              <p className="mt-2 text-[13px] text-muted">{plans.personal.blurb}</p>
+              <Button href="#cta" variant="ghost" className="mt-6 w-full">{plans.personal.cta}</Button>
             </div>
             <ul>
               {plans.personal.points.map((p) => (
-                <li key={p} className="flex items-center gap-2.5 border-b border-line px-4 py-3.5 text-[13px] text-muted last:border-b-0">
-                  <CircleCheck className="size-3.5" strokeWidth={1.6} /> {p}
+                <li key={p} className="flex items-center gap-2.5 border-b border-line px-4 py-3.5 text-[13px] last:border-b-0">
+                  <CircleCheck className="size-3.5 text-sage-deep" strokeWidth={1.6} /> {p}
                 </li>
               ))}
             </ul>
@@ -456,19 +435,17 @@ export function Pricing() {
                 <p className="text-[12px] text-muted">{t.tag}</p>
                 <span className="bg-ink px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-white">Most popular</span>
               </div>
-              <p className="mt-5 flex items-baseline gap-1.5">
-                <span className="text-[30px] tracking-tight">$</span>
+              <p className="mt-5 flex items-baseline">
+                <span className="serif text-[40px] leading-none">$</span>
                 <AnimatePresence mode="popLayout">
-                  <motion.span key={annual ? "a" : "m"} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} className="-ml-1.5 text-[30px] tracking-tight">
+                  <motion.span key={annual ? "a" : "m"} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} className="serif text-[40px] leading-none">
                     {annual ? t.annual : t.monthly}
                   </motion.span>
                 </AnimatePresence>
-                <span className="text-[12px] text-muted">/seat/month</span>
+                <span className="ml-1.5 text-[12px] text-muted">/seat/month</span>
               </p>
-              <p className="mt-1 text-[13px] text-muted">{t.blurb}</p>
-              <a href="#cta" className="mt-6 flex h-10 items-center justify-center gap-1.5 bg-ink text-[13px] text-white transition-colors hover:bg-[#2a2a28]">
-                {t.cta} <ArrowRight className="size-3.5" />
-              </a>
+              <p className="mt-2 text-[13px] text-muted">{t.blurb}</p>
+              <Button href="#cta" className="mt-6 w-full">{t.cta}</Button>
             </div>
             <ul>
               {t.points.map((p) => (
@@ -482,20 +459,17 @@ export function Pricing() {
           <Reveal delay={0.15} className="border border-line p-2 md:col-span-2">
             <div className="flex flex-col justify-between gap-6 bg-paper p-6 sm:flex-row sm:items-end">
               <div>
-                <p className="text-[11px] uppercase tracking-wide text-muted">{plans.enterprise.tag}</p>
-                <p className="mt-3 text-[30px] tracking-tight">{plans.enterprise.title}</p>
-                <p className="mt-1 text-[13px] text-muted">{plans.enterprise.blurb}</p>
+                <p className="text-[12px] text-muted">{plans.enterprise.tag}</p>
+                <p className="serif mt-5 text-[40px] leading-none">{plans.enterprise.title}</p>
+                <p className="mt-2 text-[13px] text-muted">{plans.enterprise.blurb}</p>
               </div>
               <div className="sm:text-right">
-                <a href="#cta" className="inline-flex h-10 items-center gap-1.5 border border-line bg-white px-5 text-[13px] transition-colors hover:border-ink">
-                  {plans.enterprise.cta} <ArrowRight className="size-3.5" />
-                </a>
+                <Button href="#cta" variant="ghost">{plans.enterprise.cta}</Button>
                 <p className="mt-2 text-[11px] text-muted">{plans.enterprise.note}</p>
               </div>
             </div>
           </Reveal>
         </div>
-        <div className="h-16" />
       </div>
       <HatchBand />
     </section>
@@ -510,13 +484,11 @@ export function Faq() {
     <section id="faq" className="relative border-t border-line bg-white">
       <Rails />
       <div className="relative border-line lg:mx-14 lg:border-x">
-        <div className="pointer-events-none absolute bottom-16 left-10 hidden text-[#e4e4de] lg:block" aria-hidden>
+        <div className="pointer-events-none absolute bottom-16 left-10 hidden text-line lg:block" aria-hidden>
           <MarkEmblem className="size-44" />
         </div>
         <div className="dots pointer-events-none absolute right-10 top-24 hidden size-40 rounded-full lg:block [mask-image:radial-gradient(circle,black_40%,transparent_70%)]" aria-hidden />
-        <Reveal className="px-5 pt-20 text-center sm:pt-24">
-          <h2 className="serif text-[40px] sm:text-[56px]">Frequently Asked.</h2>
-        </Reveal>
+        <SectionHeading title="Frequently Asked." lead="Everything teams ask before they hand Mavri their first workflow." />
         <div className="relative mx-auto mt-12 max-w-[720px] px-5 pb-24">
           <div className="border border-line bg-white p-2">
             {faqs.map((f, i) => {
