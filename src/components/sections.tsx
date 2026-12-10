@@ -334,7 +334,7 @@ const solutions = [
     ask: ["Also enrich with Clearbit before scoring", "Skip leads under 10 seats"],
     backdrop: "poppies" as const,
     title: "Pipeline that updates itself.",
-    body: "Agents qualify inbound leads, enrich accounts, log calls and nudge reps when deals stall.",
+    body: "Qualify leads, enrich accounts and nudge reps when deals stall.",
     points: ["Lead scoring with your ICP", "Auto CRM hygiene", "Deal-desk approvals"],
     flow: [
       { icon: Zap, label: "New form submission", sub: "Trigger · Webflow", kind: "trigger", out: "Acme Inc · 48 seats" },
@@ -349,7 +349,7 @@ const solutions = [
     ask: ["Escalate anything mentioning refunds", "Reply in the customer’s language"],
     backdrop: "blossom" as const,
     title: "Tickets answered before they queue.",
-    body: "Mavri drafts grounded replies from your help center and past tickets, then escalates the tricky ones.",
+    body: "Grounded replies from your help center, with tricky tickets escalated.",
     points: ["Grounded answers with sources", "Sentiment-based escalation", "Auto-tagging & routing"],
     flow: [
       { icon: Mail, label: "Ticket received", sub: "Trigger · Zendesk", kind: "trigger", out: "#48213 · billing" },
@@ -364,7 +364,7 @@ const solutions = [
     ask: ["Flag payouts over $10k for review", "Email the report to the CFO"],
     backdrop: "bouquet" as const,
     title: "Close the books in hours, not weeks.",
-    body: "Reconcile payouts, chase invoices and prepare reports with a full audit trail on every action.",
+    body: "Reconcile payouts and chase invoices, with an audit trail on every step.",
     points: ["Bank & ledger reconciliation", "Invoice chasing", "Approval limits per amount"],
     flow: [
       { icon: Zap, label: "Month end", sub: "Trigger · Schedule", kind: "trigger", out: "Oct 31 · 23:59" },
@@ -379,7 +379,7 @@ const solutions = [
     ask: ["Add a 30-day check-in with their manager", "Order a laptop from IT"],
     backdrop: "bluewing" as const,
     title: "Onboarding that never forgets a step.",
-    body: "Provision accounts, send welcome packs and schedule check-ins for every new hire automatically.",
+    body: "Accounts, welcome packs and check-ins for every new hire, automatically.",
     points: ["One-click provisioning", "Personalized welcome flows", "Offboarding checklists"],
     flow: [
       { icon: UserCheck, label: "Offer signed", sub: "Trigger · Ashby", kind: "trigger", out: "Jordan Kim · Design" },
@@ -411,7 +411,7 @@ function FlowCard({ s }: { s: Solution }) {
   const typed = ask.slice(0, Math.max(0, (t - n * 2) * 9));
 
   return (
-    <div ref={ref} className="relative mx-auto max-w-[440px] rounded-xl border border-black/10 bg-white p-4">
+    <div ref={ref} className="relative w-full rounded-xl border border-black/10 bg-white p-4">
       {/* header: file, run number, live status, progress */}
       <div className="flex items-center justify-between text-[12px]">
         <span className="flex items-center gap-2 font-medium">
@@ -529,30 +529,34 @@ export function Showcase() {
         <div className="mt-10 flex justify-center px-5">
           <Segmented id="solutions" label="Choose a team" value={s.team} onChange={(t) => setI(solutions.findIndex((x) => x.team === t))} options={solutions.map((x) => ({ value: x.team, label: x.team }))} />
         </div>
-        <div className="mt-12 grid border-t border-line lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="border-b border-line p-8 sm:p-12 lg:border-b-0 lg:border-r">
+        <div className="mt-12 grid border-t border-line lg:grid-cols-2 xl:grid-cols-[0.8fr_1.2fr]">
+          {/* Left: compact copy, vertically centred against the card */}
+          <div className="flex flex-col justify-center border-b border-line p-8 sm:p-10 lg:border-b-0 lg:border-r">
             <AnimatePresence mode="wait">
               <motion.div key={s.team} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35 }}>
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-sage-deep">For {s.team} teams</p>
-                <h3 className="serif mt-4 text-[34px] sm:text-[40px]">{s.title}</h3>
-                <p className="mt-4 text-[15px] leading-relaxed text-muted">{s.body}</p>
-                <ul className="mt-6 space-y-3 text-[14px]">
+                <h3 className="serif mt-3 text-[32px] sm:text-[36px]">{s.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.body}</p>
+                <ul className="mt-5 space-y-2.5 text-[14px]">
                   {s.points.map((p) => (
                     <li key={p} className="flex items-center gap-2.5"><CircleCheck className="size-4 text-sage-deep" strokeWidth={1.6} />{p}</li>
                   ))}
                 </ul>
-                <div className="mt-8 flex items-end gap-3 border-t border-line pt-6">
+                <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6">
                   <div>
                     <p className="text-[12px] text-muted">{s.metric[0]}</p>
-                    <p className="serif text-[44px] leading-none">{s.metric[1]}</p>
+                    <p className="mt-1 flex items-center gap-2.5">
+                      <span className="serif text-[40px] leading-none">{s.metric[1]}</span>
+                      <span className="rounded bg-sage-soft px-2 py-0.5 text-[12px] text-sage-deep">{s.metric[2]}</span>
+                    </p>
                   </div>
-                  <span className="mb-1 rounded bg-sage-soft px-2 py-0.5 text-[12px] text-sage-deep">{s.metric[2]}</span>
+                  <Button href="#pricing">Automate {s.team.toLowerCase()}</Button>
                 </div>
-                <Button href="#pricing" className="mt-8">Automate {s.team.toLowerCase()} workflows</Button>
               </motion.div>
             </AnimatePresence>
           </div>
-          <div className="relative min-h-[460px] overflow-hidden p-6 sm:p-12">
+          {/* Right: the card fills the painting with the same gap on every side */}
+          <div className="relative flex items-center overflow-hidden p-6 sm:p-10">
             <Backdrop kind={s.backdrop} />
             <FlowCard key={s.team} s={s} />
           </div>
