@@ -329,10 +329,10 @@ export function Showcase() {
           <p className="mx-auto mt-4 max-w-lg text-[15px] text-muted">Pick a team to see the kind of workflow Mavri runs for them on day one.</p>
         </Reveal>
         <div className="mt-10 flex justify-center px-5">
-          <div className="flex border border-line bg-paper/60 p-1" role="tablist">
+          <div className="flex flex-wrap justify-center gap-1" role="tablist">
             {solutions.map((x, j) => (
-              <button key={x.team} role="tab" aria-selected={i === j} onClick={() => setI(j)} className={`relative px-3 py-1.5 text-[13px] sm:px-5 ${i === j ? "text-ink" : "text-muted hover:text-ink"}`}>
-                {i === j && <motion.span layoutId="sol-pill" className="absolute inset-0 border border-line bg-white" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
+              <button key={x.team} role="tab" aria-selected={i === j} onClick={() => setI(j)} className={`relative rounded-full px-4 py-2 text-[13.5px] transition-colors duration-300 sm:px-5 ${i === j ? "text-white" : "text-muted hover:text-ink"}`}>
+                {i === j && <motion.span layoutId="sol-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
                 <span className="relative">{x.team}</span>
               </button>
             ))}
@@ -362,7 +362,7 @@ export function Showcase() {
           </div>
           <div className="relative min-h-[460px] overflow-hidden p-6 sm:p-12">
             <Backdrop kind={s.backdrop} />
-            <div className="relative mx-auto max-w-[420px] rounded-xl border border-black/10 bg-white/95 p-4 shadow-[0_30px_60px_-25px_rgba(40,52,34,0.5)] backdrop-blur">
+            <div className="relative mx-auto max-w-[420px] rounded-xl border border-black/10 bg-white p-4">
               <div className="flex items-center justify-between border-b border-line pb-3 text-[12px]">
                 <span className="flex items-center gap-2 font-medium"><Workflow className="size-3.5" /> {s.team.toLowerCase()}-autopilot.flow</span>
                 <span className="flex items-center gap-1.5 text-sage-deep"><span className="size-1.5 animate-pulse rounded-full bg-sage" /> Live</span>
