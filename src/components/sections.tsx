@@ -25,7 +25,7 @@ import {
 import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { faqs, features, logos, plans, stats, steps } from "@/lib/site";
-import { Backdrop, Button, CountUp, HatchBand, MarkEmblem, Rails, Reveal } from "./primitives";
+import { Backdrop, CountUp, HatchBand, MarkEmblem, Rails, Reveal } from "./primitives";
 
 const inner = "relative lg:mx-14 lg:border-x border-line";
 
@@ -543,33 +543,6 @@ export function Faq() {
         </div>
       </div>
       <HatchBand dark />
-    </section>
-  );
-}
-
-/* ---------------- 10 CTA ---------------- */
-
-export function Cta() {
-  return (
-    <section id="cta" className="relative">
-      <HatchBand />
-      <div className="relative">
-        <Rails rosettes={4} />
-        <div className={inner}>
-          <div className="relative overflow-hidden px-5 pb-24 pt-20 text-center">
-            <div className="dots pointer-events-none absolute inset-0 opacity-80 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_50%,transparent_30%,black_85%)]" aria-hidden />
-            <Reveal className="relative">
-              <h2 className="serif text-[44px] sm:text-[64px]">Let The Busywork Run Itself.</h2>
-              <p className="mx-auto mt-5 max-w-lg text-[14px] text-muted">Free forever for individuals. Teams from $24/seat/month. No credit card, no time limit, no surprises.</p>
-              <div className="mt-9 flex flex-wrap justify-center gap-3">
-                <Button href="#pricing">Start building free</Button>
-                <Button href="#solutions" variant="ghost" arrow={false}>Book a demo</Button>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </div>
-      <HatchBand />
     </section>
   );
 }

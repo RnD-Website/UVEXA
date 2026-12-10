@@ -77,7 +77,8 @@ export const faqs = [
 ];
 
 export const footer = [
-  { title: "Product", links: ["AI Agents", "Workflow builder", "Integrations", "Docs"] },
-  { title: "Company", links: ["About", "Blog", "Pricing", "Changelog"] },
-  { title: "Resources", links: ["Templates", "Community", "Security", "Status"] },
+  { title: "Product", links: [["Pricing", "#pricing"], ["FAQ", "#faq"], ["Use cases", "#solutions"]] },
+  { title: "Resources", links: [["Docs", "#top"], ["Templates", "#top"], ["Support", "#top"]] },
+  { title: "Features", links: [["AI agents", "#features"], ["Workflow builder", "#features"], ["Knowledge base", "#features"], ["Integrations", "#features"], ["Guardrails", "#features"]] },
+  { title: "Company", links: [["About", "#about"], ["Blog", "#top"], ["Careers", "#top"]] },
 ];

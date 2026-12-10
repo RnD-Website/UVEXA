@@ -1,7 +1,7 @@
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/navbar";
-import { Cta, Faq, Features, HowItWorks, Pricing, Showcase, Trust } from "@/components/sections";
+import { Faq, Features, HowItWorks, Pricing, Showcase, Trust } from "@/components/sections";
 
 export default function Home() {
   return (
@@ -15,7 +15,6 @@ export default function Home() {
         <Showcase />
         <Pricing />
         <Faq />
-        <Cta />
       </main>
       <div className="frame border-line-dark">
         <Footer />
